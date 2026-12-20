@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>M-1 GRAND PRIX 2026</title>
+<meta name="claude:search" content="無名の漫才コンビを操作して、1年24ターンの選択と確率判定でM-1グランプリ2026優勝を目指す選択型ストーリーゲーム。相方の性格と才能は毎回ランダム生成され、ネタのジャンル相性や審査員ごとの評価傾向で攻略法が変わる。ネタ作り、ライブ、予選、決勝の審査員採点まで遊べる。黒とゴールド、赤を基調にしたテレビ番組風の舞台裏デザイン。芸人育成シミュレーション、ノベルゲーム。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09080a;--p1:#131116;--p2:#1c1a20;--line:#2c2930;--gold:#d9b45b;--gold2:#f6e1a0;--red:#c8102e;--red2:#ff4458;--ink:#efeae0;--mute:#9b9488;--ok:#e9c867;--ng:#7d7a84;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(120% 60% at 50% -10%,#3d0a14 0%,transparent 60%),radial-gradient(100% 50% at 50% 115%,#2b220b 0%,transparent 60%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:640px;margin:0 auto;padding:0 14px 120px}
+header{position:sticky;top:0;z-index:20;margin:0 -14px;padding:10px 14px 8px;background:linear-gradient(#09080af2,#09080ad9);backdrop-filter:blur(8px);border-bottom:1px solid #d9b45b40}
+.hrow{display:flex;align-items:center;gap:10px}
+.logo{font-weight:900;letter-spacing:.02em;font-size:15px;color:var(--gold2);white-space:nowrap}
+.logo b{color:var(--red2)}
+.when{margin-left:auto;text-align:right;font-size:12px;color:var(--mute);line-height:1.3}
+.when strong{display:block;color:var(--ink);font-size:14px}
+.menu-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--p1);font-size:18px}
+.prog{height:3px;background:#ffffff14;margin-top:8px;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .6s}
+.stats{margin-top:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;cursor:pointer}
+.st{font-size:11px;color:var(--mute);line-height:1.2}
+.st .v{font-size:15px;font-weight:700;color:var(--ink)}
+.st .bar{height:4px;background:#ffffff14;border-radius:2px;margin-top:3px;overflow:hidden}
+.st .bar i{display:block;height:100%;background:var(--gold);transition:width .6s}
+.st.low .bar i{background:var(--red2)}
+.st.flash .v{animation:pop .7s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35);color:var(--gold2)}100%{transform:scale(1)}}
+.stx{margin-top:8px;font-size:13px;color:var(--mute);background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px}
+.stx b{color:var(--ink)}
+</style>
+<div id="app">
+<header id="hdr" class="hidden">
+  <div class="hrow">
+    <div class="logo">M-1 GRAND PRIX <b>2026</b></div>
+    <div class="when"><strong id="hDate">1月 前半</strong><span id="hTurn">TURN 01 / 24</span></div>
+    <button class="menu-btn" id="menuBtn" aria-label="メニュー">☰</button>
+  </div>
+  <div class="prog"><i id="hProg" style="width:4%"></i></div>
+  <div class="stats" id="stats" title="タップで詳細"></div>
+  <div class="stx hidden" id="statsX"></div>
+</header>
+
+<style>
+#title{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;position:relative}
+.spot{position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 200deg at 50% -20%,transparent 0 20deg,#f6e1a01a 24deg,transparent 30deg 50deg,#f6e1a012 55deg,transparent 62deg 360deg)}
+.tt-sub{font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.tt-main{font-weight:900;line-height:1;margin:0;font-size:clamp(44px,13vw,84px);background:linear-gradient(180deg,#fff6d2 0%,#e8c46a 45%,#9b7426 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px #d9b45b55)}
+.tt-main small{display:block;font-size:.42em;letter-spacing:.08em;margin-top:6px}
+.tt-year{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:22px;padding:2px 18px;letter-spacing:.1em;transform:skewX(-12deg);box-shadow:0 0 30px #c8102e88}
+.tt-lead{max-width:30em;color:#cfc8ba;font-size:15px;line-height:1.9}
+.btn{display:block;width:100%;max-width:340px;min-height:52px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(180deg,#2a2210,#17130a);color:var(--gold2);font-weight:700;font-size:17px;letter-spacing:.05em;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.red{border-color:var(--red2);background:linear-gradient(180deg,#5a0d18,#2b060c);color:#ffd9dd}
+.btn.ghost{border-color:var(--line);background:var(--p1);color:var(--ink);font-weight:500}
+.btns{display:grid;gap:10px;width:100%;justify-items:center}
+.disc{font-size:12px;color:var(--mute);max-width:28em}
+</style>
+<section id="title">
+  <div class="spot"></div>
+  <div class="tt-sub">漫才師たちの365日</div>
+  <h1 class="tt-main">M-1<small>GRAND PRIX</small></h1>
+  <div class="tt-year">2026</div>
+  <p class="tt-lead min">ピン芸人として3年。ウケない夜を数えるのにも飽きた。<br>相方を見つけ、ネタを作り、舞台に立つ。<br>12ヶ月・24ターン。目指すは、漫才日本一。</p>
+  <div class="btns">
+    <button class="btn" id="bNew">はじめから</button>
+    <button class="btn red hidden" id="bCont">つづきから</button>
+    <button class="btn ghost hidden" id="bSlot">スロットからロード</button>
+  </div>
+  <p class="disc">非公式のファンメイドゲームです。登場する人物・コンビ・審査員・大会の日程や内容はすべて架空です。</p>
+</section>
+
+<style>
+.chap{display:flex;align-items:center;gap:10px;margin:22px 0 6px;color:var(--gold);font-size:13px;letter-spacing:.15em}
+.chap::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d9b45b66,transparent)}
+.ttl{font-size:clamp(26px,7vw,36px);line-height:1.15;margin:0 0 14px;font-weight:800}
+.ttl .red{color:var(--red2)}
+.story{background:linear-gradient(180deg,#151318,#100e12);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px 14px 14px 4px;padding:18px 18px 16px;font-size:16.5px;line-height:2}
+.story p{margin:0 0 .7em;opacity:0;animation:fin .6s forwards}
+.story p.say{padding-left:1em;text-indent:-1em;color:#fff}
+.story p.say .who{color:var(--gold2);font-weight:700}
+.story p.sys{color:var(--gold);font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:15px}
+.story p.big{font-size:22px;font-weight:800;color:var(--gold2);text-align:center}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:10px;letter-spacing:.08em}
+.tag.great{background:linear-gradient(90deg,#f6e1a0,#d9b45b);color:#221a06}
+.tag.ok{background:#d9b45b26;color:var(--gold2);border:1px solid #d9b45b66}
+.tag.ng{background:#ffffff12;color:#c9c4cc;border:1px solid #ffffff22}
+.tag.bad{background:#c8102e;color:#fff}
+.tag.ev{background:#2b1a40;color:#e0c8ff;border:1px solid #6d4ea0}
+.deltas{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.dl{font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;background:#ffffff0d}
+.dl.up{color:var(--gold2)}.dl.dn{color:#ff8593}
+</style>
+<main id="game" class="hidden">
+  <div class="chap" id="gChap"></div>
+  <h2 class="ttl min" id="gTitle"></h2>
+  <div class="story min" id="gStory"></div>
+  <div id="gExtra"></div>
+  <div id="gChoices"></div>
+</main>
+
+<style>
+#gChoices{margin-top:16px;display:grid;gap:10px}
+.ch{text-align:left;width:100%;border:1px solid var(--line);background:linear-gradient(180deg,#1c1a20,#141217);border-radius:14px;padding:14px 14px 12px;position:relative;overflow:hidden;transition:transform .15s,opacity .3s,border-color .2s;opacity:0;animation:fin .5s forwards}
+.ch:active{transform:scale(.98)}
+.ch:hover{border-color:#d9b45b88}
+.ch .k{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.ch .lb{font-weight:700;font-size:16.5px;line-height:1.45;padding-right:72px}
+.ch .ds{font-size:13.5px;color:#bdb6aa;margin-top:4px;line-height:1.6}
+.ch .rt{position:absolute;right:12px;top:12px;text-align:right;line-height:1.1}
+.ch .rt b{display:block;font-size:24px;color:var(--gold2);font-weight:900}
+.ch .rt span{font-size:10px;color:var(--mute)}
+.ch .ef{margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--mute)}
+.ch .ef em{font-style:normal;color:var(--gold2)}
+.ch .ef i{font-style:normal;color:#ff8593}
+.ch.picked{border-color:var(--gold);box-shadow:0 0 0 2px #d9b45b55,0 0 30px #d9b45b33}
+.ch.dim{opacity:.25!important;transform:scale(.97)}
+.nextb{margin:18px auto 0}
+.note{font-size:12px;color:var(--mute);margin-top:6px}
+</style>
+
+<style>
+#logWrap{margin-top:28px}
+#logBtn{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--p1);font-size:14px;color:var(--mute)}
+#logList{margin-top:8px;display:grid;gap:6px;font-size:13px}
+.lg{background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.lg .t{color:var(--gold);font-weight:700;font-size:12px}
+.lg .r{font-weight:700;font-size:12px}
+.lg .r.great,.lg .r.ok{color:var(--gold2)}.lg .r.ng{color:#aaa}.lg .r.bad{color:var(--red2)}.lg .r.ev{color:#d6b8ff}
+</style>
+<div id="logWrap" class="hidden">
+  <button id="logBtn">▼ これまでの記録（ログ）</button>
+  <div id="logList" class="hidden"></div>
+</div>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#000c}
+.rollbox{width:min(440px,100%);background:#0e0c10;border:1px solid var(--gold);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 0 60px #d9b45b33}
+.rlabel{font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.rname{font-size:15px;margin:6px 0 4px;font-weight:700}
+.rnum{font-size:76px;font-weight:900;line-height:1.1;color:var(--gold2);font-variant-numeric:tabular-nums;text-shadow:0 0 24px #d9b45b88}
+.rbar{position:relative;height:30px;border-radius:8px;overflow:hidden;display:flex;margin:10px 0 6px;border:1px solid #ffffff22}
+.rbar .z{height:100%}
+.z.great{background:linear-gradient(90deg,#fff1b8,#e6c062)}.z.ok{background:#a7853a}.z.ng{background:#3a3640}.z.bad{background:#8c0a1f}
+.needle{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 10px #fff,0 0 20px var(--red2);border-radius:2px}
+.rleg{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);gap:6px;flex-wrap:wrap}
+.rleg b{color:var(--ink)}
+.rskip{font-size:11px;color:var(--mute);margin-top:10px}
+.banner{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:20px}
+.banner .bt{font-weight:900;font-size:clamp(52px,17vw,110px);line-height:1;animation:bin .5s cubic-bezier(.2,1.6,.4,1)}
+.banner .bs{margin-top:12px;font-size:18px;font-weight:700;letter-spacing:.1em;animation:fin .5s .2s both}
+.banner.great .bt{background:linear-gradient(180deg,#fff7d6,#e3b94e 60%,#9b7426);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px #f6e1a0aa)}
+.banner.ok .bt{color:var(--gold2);text-shadow:0 0 30px #d9b45b99}
+.banner.ng{background:#000a}.banner.ng .bt{color:#bdb8c4}
+.banner.bad{background:radial-gradient(circle,#4a0010cc,#000e)}.banner.bad .bt{color:var(--red2);text-shadow:0 0 30px #ff0030}
+.banner.adv{background:radial-gradient(circle,#2b1d00ee,#000f)}.banner.adv .bt{font-size:clamp(40px,13vw,84px);background:linear-gradient(180deg,#fff7d6,#e3b94e 60%,#9b7426);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner.adv .bs{color:var(--gold)}
+.banner.out{background:#000}.banner.out .bt{color:#777;font-size:clamp(40px,13vw,84px)}
+@keyframes bin{from{transform:scale(2.4);opacity:0}to{transform:scale(1);opacity:1}}
+.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.cf{position:fixed;top:-20px;z-index:70;width:8px;height:14px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.dark{position:fixed;inset:0;z-index:45;background:#000;pointer-events:none;animation:dk 1.1s forwards}
+@keyframes dk{0%{opacity:0}35%{opacity:.85}100%{opacity:0}}
+.modal{width:min(420px,100%);background:#121014;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px}
+.modal h3{margin:0 0 4px;font-size:18px;color:var(--gold2)}
+.modal p{margin:0;font-size:13px;color:var(--mute)}
+</style>
+<div id="roll" class="ov hidden">
+  <div class="rollbox">
+    <div class="rlabel">運命の抽選</div>
+    <div class="rname" id="rName"></div>
+    <div class="rnum" id="rNum">00</div>
+    <div class="rbar" id="rBar"><div class="needle" id="rNeedle"></div></div>
+    <div class="rleg" id="rLeg"></div>
+    <div class="rskip">タップでスキップ</div>
+  </div>
+</div>
+<div id="menu" class="ov hidden">
+  <div class="modal">
+    <h3>メニュー</h3>
+    <p id="mInfo">進行は自動でセーブされています。</p>
+    <button class="btn" id="mSave">スロットにセーブ</button>
+    <button class="btn ghost" id="mLoad">スロットからロード</button>
+    <button class="btn red" id="mReset">最初からやり直す</button>
+    <button class="btn ghost" id="mClose">閉じる</button>
+  </div>
+</div>
+<div id="confirm" class="ov hidden">
+  <div class="modal">
+    <h3 id="cTitle">確認</h3>
+    <p id="cMsg"></p>
+    <button class="btn red" id="cYes">はい</button>
+    <button class="btn ghost" id="cNo">いいえ</button>
+  </div>
+</div>
+
+<style>
+.judges{display:grid;gap:6px;margin:14px 0}
+.jd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.jd .sc{font-size:24px;font-weight:900;color:var(--gold2);min-width:2.2em;text-align:right;opacity:0;font-variant-numeric:tabular-nums}
+.jd .sc.show{animation:bin .4s cubic-bezier(.2,1.6,.4,1) forwards}
+.jd .sc.vote{font-size:15px}
+.total{text-align:center;margin:10px 0;font-size:14px;color:var(--mute)}
+.total b{display:block;font-size:56px;line-height:1.1;color:var(--gold2);font-weight:900;font-variant-numeric:tabular-nums}
+.rank{display:grid;gap:4px;margin:14px 0}
+.rk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 12px;border-radius:8px;background:var(--p1);font-size:14px;opacity:0;animation:fin .4s forwards}
+.rk.me{background:linear-gradient(90deg,#5a0d18,#2a2210);border:1px solid var(--gold);font-weight:700}
+.rk.top{color:var(--gold2)}
+.rk .n{font-weight:900;color:var(--gold)}
+.end-hero{text-align:center;padding:26px 0 8px}
+.end-rank{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);font-size:44px;font-weight:900;color:var(--gold2);box-shadow:0 0 40px #d9b45b55}
+.end-name{font-size:clamp(28px,8vw,42px);font-weight:800;margin:12px 0 2px;line-height:1.2}
+.end-sub{color:var(--gold);font-size:13px;letter-spacing:.2em}
+.sumg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.sumg div{background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:11px;color:var(--mute)}
+.sumg b{display:block;font-size:20px;color:var(--ink)}
+</style>
+
+<script>
+{
+/* ========== 基本ユーティリティ ========== */
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AUTO='m1gp2026_auto_v2',SLOT='m1gp2026_slot_v2';
+const STATS=[['neta','ネタ完成度','ネタ'],['engi','演技力','演技'],['naka','コンビ仲','仲'],['keiken','舞台経験','経験'],['seishin','精神力','精神']];
+const SN={neta:'ネタ',engi:'演技',naka:'コンビ仲',keiken:'経験',seishin:'精神',fame:'知名度',shoubu:'勝負ネタ'};
+/* ---- ネタのジャンル ---- */
+const GENRES={
+  shabekuri:{n:'しゃべくり',d:'二人の会話だけで笑わせる王道。コンビ仲が高いほど強い。',key:'naka',aud:[2,2,1,0,0],base:70},
+  conte:{n:'コント漫才',d:'設定と役で魅せる。演技力が高いほど強い。予選の一般客に強い。',key:'engi',aud:[2,1,1,0,-1],base:70},
+  surreal:{n:'シュール',d:'不条理な世界観。序盤の客には伝わりにくいが、上位ラウンドで化ける。大成功も大失敗も出やすい。',key:'neta',aud:[-3,-1,0,2,3],base:56},
+  system:{n:'システム',d:'独自ルールの発明で笑わせる。ネタ完成度が鍵。準決勝以降に強い。',key:'neta',aud:[-1,0,1,2,2],base:55},
+  doku:{n:'毒舌',d:'切れ味鋭い悪口で笑わせる。精神力が鍵。知名度が伸びやすいが、審査員の好みが割れる。',key:'seishin',aud:[1,1,1,0,-1],base:64}
+};
+const GK=Object.keys(GENRES);
+/* ---- 相方の性格・才能 ---- */
+const TAGN={write:'ネタ作り',practice:'稽古',analysis:'研究',stage:'舞台・攻め',fun:'休息・絆'};
+const PERS={
+  shokunin:{n:'職人気質',hint:'ネタ作りと稽古で伸びる。遊びや休息は嫌う。仲は深まりにくい。',tag:{write:10,practice:8,fun:-10,stage:-5},naka:.8,aff:{system:1},meet:76,
+    st:['{P}は無言でこちらのネタ帳をめくり続けた。三十分後、ようやく顔を上げる。','{P}「……三ヶ所、直したらおもろなる。組もか」'],ft:['{P}「中途半端なら、やらんほうがマシやで」','それでも最後には頷いた。試されている、と思った。']},
+  tensai:{n:'天才肌',hint:'舞台で爆発する。地道な稽古は苦手で、やらせると仲が下がる。',tag:{stage:12,write:5,practice:-12},tagD:{practice:{naka:-3}},sLoss:1.2,aff:{surreal:1},meet:58,
+    st:['{P}「ええよ。お前のネタ、前からおもろいと思っとってん」','あっさりすぎて拍子抜けした。だが握った手には、確かな熱があった。'],ft:['{P}「……ふーん。まあ、暇やしええけど」','気のない返事。この温度差を埋めるのが最初の仕事になりそうだ。']},
+  choshi:{n:'お調子者',hint:'舞台と場数に強い。研究や分析は退屈がる。本番でネタを飛ばしがち。',tag:{stage:10,fun:5,analysis:-12},ev:{forget:2.2},aff:{conte:1},meet:80,
+    st:['{P}「マジで!? 俺でええの!? よっしゃあああ!!」','大声に、隣の客が振り返った。二人で吹き出した。'],ft:['{P}「えっ……漫才? 俺が? ……やってみよか」','珍しく小さな声だった。不安なのは、こっちも同じや。']},
+  sensai:{n:'繊細',hint:'絆を深める選択で大きく伸びる。プレッシャーに弱く、心が折れやすい。',tag:{fun:12,analysis:5,stage:-8},naka:1.3,sLoss:1.3,ev:{quit:2},aff:{surreal:1},meet:72,
+    st:['{P}「……俺なんかで、ほんまにええの?」','頷くと、{P}は泣きそうな顔で笑った。この顔を、舞台で何度も見たいと思った。'],ft:['{P}「ちょっと、考えさせて」','三日後、短いメッセージが来た。「やってみる」']},
+  riron:{n:'理論派',hint:'研究と分析で確実に伸びる。勢い任せの舞台は苦手。',tag:{analysis:12,write:5,stage:-6},aff:{system:1},meet:74,
+    st:['{P}は手帳にグラフを描いて見せた。「笑いの量は、フリの長さに比例する」','意味は半分しか分からなかった。でも、こいつとなら勝てる気がした。'],ft:['{P}「勝率の見積もりが低い。……でも、試す価値はある」','褒められたのか、よく分からなかった。']},
+  nekketsu:{n:'熱血',hint:'稽古量で押すタイプ。休むことを嫌う。精神力が伸びやすい。',tag:{practice:12,stage:5,fun:-8},sGain:1.25,aff:{shabekuri:1},meet:78,
+    st:['{P}「やるからには、日本一や! 明日から朝六時集合な!」','握手の力が強すぎて、指が痺れた。'],ft:['{P}「……本気なんやな? 中途半端やったら許さんで」','目が怖かった。']},
+  dokuzetsu:{n:'毒舌家',hint:'攻めた選択に強い。馴れ合いを嫌い、仲は深まりにくい。毒舌ネタと好相性。',tag:{stage:8,write:5,fun:-10},naka:.8,aff:{doku:2},meet:64,
+    st:['{P}「お前のネタ、七割ゴミやな。でも残り三割は、俺が今まで見た中で一番おもろい」','最悪の口説き文句で、最高の返事だった。'],ft:['{P}「まあ、他に組む相手もおらんしな」','言い方。']}
+};
+const TALENTS={
+  voice:{n:'声量',st:'engi',aff:{conte:1}},word:{n:'ワードセンス',st:'neta',aff:{shabekuri:1,doku:1}},
+  face:{n:'表情筋',st:'engi',aff:{conte:1}},idea:{n:'発想力',st:'neta',aff:{surreal:1,system:1}},
+  guts:{n:'度胸',st:'seishin',aff:{doku:1}},charm:{n:'人たらし',st:'naka',aff:{shabekuri:1}},
+  memory:{n:'記憶力',st:'keiken',aff:{system:1}},ma:{n:'絶妙な間',st:'engi',aff:{shabekuri:1,surreal:1}}
+};
+const FAM=['真壁','九条','大森','桐生','相沢','東雲','宮野','鳴海','加賀美','古川','新堂','長谷部','三輪','早瀬'];
+const GIV=['ハルキ','レン','ゴウ','ソウタ','ユウジ','ケンタ','ミナト','リョウ','タクミ','ダイチ','カズマ','シン','トオル','アキラ'];
+const ORIGIN=['幼馴染','養成所の同期','バイト先の先輩','大学の落研の後輩','地下ライブで出会った元ピン芸人','行きつけの銭湯の常連'];
+function genPartner(used){
+  let name;do{name=GIV[rnd(0,GIV.length-1)]}while(used.includes(name));
+  const pk=Object.keys(PERS),tk=Object.keys(TALENTS);
+  const pers=pk[rnd(0,pk.length-1)];const t1=tk[rnd(0,tk.length-1)];let t2;do{t2=tk[rnd(0,tk.length-1)]}while(t2===t1);
+  const aff={};GK.forEach(g=>aff[g]=0);
+  const add=o=>{for(const g in o)aff[g]+=o[g]};add(PERS[pers].aff);add(TALENTS[t1].aff);add(TALENTS[t2].aff);
+  const weak=GK[rnd(0,GK.length-1)];aff[weak]-=2;
+  GK.forEach(g=>aff[g]=clamp(aff[g],-2,2));
+  return{name,full:FAM[rnd(0,FAM.length-1)]+name,origin:ORIGIN[rnd(0,ORIGIN.length-1)],pers,talents:[t1,t2],aff};
+}
+const affMark=v=>['×','△','－','○','◎'][v+2];
+/* ---- 審査員（評価傾向つき） ---- */
+const JUDGES=[
+  {n:'審査員長 鶴見大吾',like:{shabekuri:3,surreal:-2},focus:'neta',strict:-1,sd:2,c:'構成の美しさに厳しい大御所'},
+  {n:'柊ミナコ',like:{conte:3,doku:-3},focus:'engi',strict:1,sd:2,c:'芝居の巧さを見る。悪口は嫌い'},
+  {n:'早乙女剛',like:{doku:4,system:1,conte:-1},focus:'seishin',strict:0,sd:2,c:'度胸と毒を愛する破天荒'},
+  {n:'白石ノボル',like:{surreal:4,shabekuri:-1},focus:'neta',strict:0,sd:4,c:'発想重視。点数の振れ幅が大きい'},
+  {n:'葛城レイ子',like:{shabekuri:2,doku:1},focus:'naka',strict:0,sd:2,c:'二人の掛け合いと関係性を見る'},
+  {n:'南雲テッペイ',like:{system:3,surreal:1,shabekuri:-1},focus:'neta',strict:-2,sd:2,c:'新しさを求める辛口'},
+  {n:'春野ひかる',like:{conte:2,doku:-1},focus:'keiken',strict:1,sd:2,c:'舞台の場慣れを見る優しい目線'}
+];
+const RIVAL_NAMES=['鉄骨サーカス','午前二時の鳩','ハニカムズ','ペンギン不動産','シャイニング係長','銀河鉄道公団','ミルフィーユ兄弟','東京ドライブスルー','ブルーベリー監督'];
+const RIVAL_BASE=[.86,.70,.62,.56,.50,.45,.40,.33,.25];
+const NAME_IDEAS=['ミッドナイト定食','ノーベル反省会','ねじまき図書館','大声カンパニー','三角コーン','午後の紅茶会議','ジャンボリー係長','逆走ハイウェイ','月曜日の金魚','満員電車オーケストラ'];
+const ROUND_NAMES=['1回戦','2回戦','3回戦','準々決勝','準決勝'];
+const ROUND_D=[43,55,65,73,80];
+let S=null;
+
+function newState(){
+  const cands=[];for(let i=0;i<3;i++)cands.push(genPartner(cands.map(c=>c.name)));
+  const prof=()=>({neta:+(Math.random()*2-1).toFixed(2),engi:+(Math.random()*2-1).toFixed(2),naka:+(Math.random()*2-1).toFixed(2),seishin:+(Math.random()*2-1).toFixed(2),keiken:+(Math.random()*2-1).toFixed(2)});
+  return {v:2,turn:1,phase:'turn',
+    stats:{neta:rnd(14,34),engi:rnd(14,34),naka:rnd(28,42),keiken:rnd(8,24),seishin:rnd(18,38)},
+    fame:0,shoubu:0,cands,pt:null,combo:'',genre:null,genreOpts:null,role:null,flags:{},seen:[],log:[],
+    pending:null,event:null,rivals:RIVAL_NAMES.map((n,i)=>({name:n,genre:GK[rnd(0,GK.length-1)],prof:prof(),base:+(RIVAL_BASE[i]+(Math.random()*.1-.05)).toFixed(3)})),
+    revival:false,elim:null,final:null,ending:null,eventChecked:false};
+}
+const P=()=>S&&S.pt?S.pt.name:'相方';
+const GN=g=>g?GENRES[g].n:'未定';
+const fmt=t=>String(t).replace(/\{P\}/g,P()).replace(/\{C\}/g,S&&S.combo?S.combo:'（未定）');
+
+/* ========== ターン定義 ========== */
+const CHAP=t=>t<=4?'第一章　コンビ結成':t<=8?'第二章　ネタ作り':t<=12?'第三章　初舞台':t<=16?'第四章　実力強化':t<=20?'第五章　M-1予選':t<=23?'第六章　決勝への道':'最終章　決戦';
+const C=(o)=>o;
+const TURNS={
+1:{title:'運命の出会い',intro:()=>[
+ '2026年1月。大阪・難波の雑居ビル、六階の稽古場。',
+ '暖房の効かない部屋で、ピン芸人としての三年目が終わろうとしていた。ネタ帳は増えるのに、ウケは増えない。',
+ '――ひとりでは、もう限界や。',
+ '今年こそM-1に出る。そのためには相方がいる。頭に浮かんだ顔は、三つあった。',
+ '（相方の性格・才能・得意ジャンルは毎回ランダム。誰と組むかで攻略法が変わる）'],
+ choices:()=>S.cands.map((c,i)=>{const pe=PERS[c.pers];const best=GK.slice().sort((a,b)=>c.aff[b]-c.aff[a])[0];return C({
+  label:`${c.origin}・${c.full}と組む`,
+  desc:`性格：${pe.n}｜才能：${c.talents.map(t=>TALENTS[t].n).join('・')}｜得意：${GN(best)}${affMark(c.aff[best])}`,
+  hint:pe.hint,stats:['naka','seishin'],base:pe.meet,cand:i,
+  succ:{[TALENTS[c.talents[0]].st]:7,[TALENTS[c.talents[1]].st]:5,naka:6},fail:{[TALENTS[c.talents[0]].st]:3,naka:-3},
+  on:s=>{s.pt=s.cands[i]},
+  st:pe.st,ft:pe.ft})})},
+2:{title:'コンビ名を決めろ',intro:()=>[
+ '1月の終わり。ファミレスの紙ナプキンが、ボツになったコンビ名で埋まっていく。',
+ '{P}「名前って大事やで。客が最初に聞く言葉やからな」',
+ '自分「わかってる。わかってるけど……『ダブルパンチ』はないやろ」',
+ 'ドリンクバーのメロンソーダが、氷だけになっていた。',
+ '（下の欄にコンビ名を入力してから、名前の方針を選ぶ）'],
+ choices:()=>[
+ C({label:'覚えやすさ重視の名前にする',desc:'一度聞いたら忘れない。地味でも長く愛される。',stats:['neta'],base:80,tag:'write',succ:{fame:6,naka:5},fail:{naka:-3},
+  st:['自分「{C}。……どうや」','{P}「覚えやすいな。客の口からも出てきそうや」','紙ナプキンに大きく書いて、二人で写真を撮った。'],
+  ft:['{P}「まあ……ええんちゃう」','決まったはずなのに、どこか煮え切らない空気が残った。']}),
+ C({label:'インパクト勝負の名前にする',desc:'一発で記憶に残る。ただし名前負けの危険あり。',stats:['neta','seishin'],base:62,tag:'stage',succ:{fame:12,neta:4},fail:{seishin:-6},
+  st:['{P}「{C}……アホすぎてええな!」','隣の席の大学生が、こっそり笑ったのが聞こえた。もう、それで十分だった。'],
+  ft:['劇場のスタッフに「{C}です」と告げると、「……はい?」と三回聞き返された。','名前で滑るという経験を、舞台に立つ前にするとは思わなかった。']}),
+ C({label:'二人の思い出から名付ける',desc:'意味は二人にしか分からない。そのぶん絆が深まる。',stats:['naka'],base:84,tag:'fun',succ:{naka:12},fail:{naka:4,seishin:-3},
+  st:['{P}「{C}……ええな。あの日のこと、思い出すわ」','{P}は少し黙ってから、照れ隠しみたいにストローを噛んだ。'],
+  ft:['名前の由来を説明するたび、毎回ちょっとだけ照れくさい。','まあ、そのうち慣れるやろ。']})]},
+3:{title:'ネタのジャンル',intro:()=>[
+ '2月。{C}としての最初の作戦会議。',
+ '稽古場のホワイトボードに、{P}がいくつかの言葉を書いた。',
+ '{P}「どのジャンルで行くかで、一年の過ごし方が全部変わる」',
+ 'ジャンルには、相方との相性、予選の客層との相性、そして決勝の審査員の好みがある。',
+ 'マーカーのキャップが、からん、と床に落ちた。'],
+ choices:()=>{
+  if(!S.genreOpts){const best=GK.slice().sort((a,b)=>S.pt.aff[b]-S.pt.aff[a])[0];const rest=GK.filter(g=>g!==best);const drop=rest[rnd(0,rest.length-1)];S.genreOpts=GK.filter(g=>g!==drop);save()}
+  const TX={
+   shabekuri:{st:['{P}「やっぱ、しゃべくりやな。小細工なしで、二人の会話で勝つ」','その言葉に、胸の奥で何かが静かに燃えた。'],ft:['方向は決まった。ただ、最初の試し漫才は、ただの雑談にしか聞こえなかった。'],succ:{neta:6,naka:5},fail:{neta:2,seishin:-3}},
+   conte:{st:['自分「コンビニ店員やるわ。お前、変な客な」','{P}がドアを開ける仕草ひとつで、稽古場がコンビニになった。いける、と思った。'],ft:['役に入ろうとするほど、互いの芝居が噛み合わない。「今の誰やねん」と言い合って一日が終わった。'],succ:{engi:9,keiken:2},fail:{engi:2,naka:-3}},
+   surreal:{st:['「毎朝、冷蔵庫に挨拶される男」。思いつきを話すと、{P}がゆっくり振り向いた。','{P}「……意味分からん。最高や」'],ft:['不条理を突き詰めすぎて、自分たちでも何が面白いのか分からなくなった。'],succ:{neta:10,fame:3},fail:{neta:2,seishin:-6}},
+   system:{st:['「言い間違えたら全部ひらがなになる男」。思いつきを{P}に話すと、ペンが止まった。','{P}「……それ、誰もやってへんぞ」'],ft:['システムは思いついた。だが、それで4分もたせる方法が、どうしても見えなかった。'],succ:{neta:12},fail:{neta:3,seishin:-6}},
+   doku:{st:['{P}「世の中への文句、全部ネタにしたらええねん」','試しに書いた一本は、読み返すだけで笑えるほど切れ味があった。'],ft:['書いたネタを読み返すと、ただの悪口だった。笑いになる一線が、まだ見えない。'],succ:{neta:6,seishin:6},fail:{seishin:-5}}};
+  return S.genreOpts.map(g=>{const G=GENRES[g],a=S.pt.aff[g];return C({label:`${G.n}で行く`,desc:`${G.d}　相方との相性：${affMark(a)}｜決勝審査員の好み：${(t=>t>=3?'多い':t>=1?'やや多い':t>-1?'普通':'少ない')(JUDGES.reduce((x,j)=>x+(j.like[g]||0),0))}`,stats:[G.key==='naka'?'neta':G.key],base:G.base+a*8,succ:TX[g].succ,fail:TX[g].fail,on:s=>{s.genre=g},st:TX[g].st,ft:TX[g].ft})})}},
+4:{title:'ボケとツッコミ',intro:()=>[
+ '2月の終わり。避けては通れない話し合い。',
+ '{P}「で、どっちがボケる?」',
+ '何気ない一言なのに、空気が少し張りつめた。漫才師にとって、それは自分の生き方を決めるような質問だ。',
+ '窓の外を、終電間近の電車が通り過ぎた。'],
+ choices:()=>[
+ C({label:'自分がボケる',desc:'笑いの起点を握る。ネタを作る責任も重くなる。',stats:['neta'],base:70,succ:{neta:7,engi:4},fail:{seishin:-5},on:s=>s.role='boke',
+  st:['自分「俺がボケる。お前のツッコミで、俺のボケを完成させてくれ」','{P}「任せとけ。全部拾ったる」'],
+  ft:['自分「俺がボケる」と言ったものの、その夜から、ボケが一つも浮かばなくなった。']}),
+ C({label:'自分がツッコむ',desc:'漫才の背骨を担う。間とテンポが命。',stats:['engi'],base:75,succ:{engi:9,naka:3},fail:{engi:2,naka:-2},on:s=>s.role='tsukkomi',
+  st:['自分「ツッコミやる。お前のボケ、誰より先に笑ったるわ」','{P}は嬉しそうに、ネタ帳の一番新しいページを開いた。'],
+  ft:['いざツッコんでみると、声が上ずる。{P}が気まずそうに目を逸らした。']}),
+ C({label:'ダブルボケで変則に挑む',desc:'二人ともボケる異色スタイル。シュールと好相性。ハマれば唯一無二、外せば崩壊。',stats:['neta','engi'],base:50,succ:{neta:8,engi:6,fame:5},fail:{naka:-7,neta:-2},on:s=>s.role='double',
+  st:['ボケにボケを重ねて、ツッコミ不在のまま転がっていく。','{P}「なんやこれ……でも、おもろいな!」二人で床を転げ回った。'],
+  ft:['ボケとボケがぶつかり合って、誰も収拾をつけられない。「お前がツッコめや」「お前がやれや」で、本気の口論になった。']})
+ ]},
+5:{title:'最初のネタ',intro:()=>[
+ '3月。いよいよ{C}最初のネタ作り。',
+ '白紙のノートを前に、{P}がシャーペンを三回ノックした。',
+ '{P}「4分。4分で人生変えるネタ、書こか」',
+ '言うのは簡単だ。最初の一行が、こんなに重いとは思わなかった。'],
+ choices:()=>[
+ C({label:'ファミレスで朝まで書き続ける',desc:'量で勝負。体力と気力を削る。',stats:['neta','seishin'],base:70,succ:{neta:11,seishin:-3},fail:{neta:3,seishin:-7},
+  st:['午前四時。ドリンクバー七杯目のコーヒーを飲み干したとき、最後のオチが降りてきた。','{P}「……これや」二人で声を殺して笑った。'],
+  ft:['気づけば始発の時間。ノートには、消しゴムのカスだけが積もっていた。']}),
+ C({label:'日常の不満メモから拾う',desc:'身近な「あるある」から組み立てる。堅実。',stats:['neta'],base:80,succ:{neta:8,naka:3},fail:{neta:2},
+  st:['スマホのメモに溜めた「腹立つこと」リスト。その中の「自動ドアに無視される」で、{P}が吹き出した。','そこから、ネタは一気に転がり始めた。'],
+  ft:['あるあるを並べてみたが、どこかで聞いたことのある話ばかりだった。']}),
+ C({label:'名作漫才を研究してから書く',desc:'型を学ぶ。経験値も入るが、似すぎる危険も。',stats:['neta','keiken'],base:74,succ:{neta:7,keiken:4},fail:{neta:1,seishin:-4},
+  st:['過去の名作を何十本も見て、構成を書き出した。つかみ、展開、裏切り、オチ。','型が見えた瞬間、自分たちのネタの骨格もはっきりした。'],
+  ft:['完成したネタを見た先輩に、ひと言だけ言われた。「これ、どっかで見たな」']})
+ ]},
+6:{title:'ボケを磨け',intro:()=>[
+ '3月の後半。ネタの骨はできた。足りないのは、肉だ。',
+ '{P}「一個一個のボケが弱いねん。客は『ちょっと面白い』では笑わへん」',
+ '分かっている。分かっているから、悔しい。'],
+ choices:()=>[
+ C({label:'大喜利ライブに飛び込む',desc:'瞬発力を鍛える。滑れば心が削れる。',stats:['neta','seishin'],base:64,succ:{neta:9,seishin:4,keiken:3},fail:{seishin:-7,keiken:2},
+  st:['お題「こんなコンビニは嫌だ」。フリップに書いた一言で、会場がどっと沸いた。','{P}が客席で、誰よりもでかい声で笑っていた。'],
+  ft:['三問連続でスベった。帰り道、{P}が黙って缶コーヒーを差し出してきた。']}),
+ C({label:'街で人間観察',desc:'変な人、変な会話を集める。地道だが確実。',stats:['neta'],base:80,succ:{neta:6,engi:4},fail:{neta:2},
+  st:['商店街で、八百屋のおっちゃんとおばちゃんが「大根の値段」で十五分揉めていた。','そのやりとりを、ほぼそのままボケにした。'],
+  ft:['一日歩き回って集まったのは、足の疲れだけだった。']}),
+ C({label:'一言ボケを100個書く',desc:'数を出し切る荒行。大きく伸びるか、燃え尽きるか。',stats:['neta'],base:58,succ:{neta:13},fail:{neta:2,seishin:-6},
+  st:['九十八個目で、手が止まった。九十九個目で、自分で笑ってしまった。','百個のうち使えるのは三つ。でもその三つは、確かに光っていた。'],
+  ft:['六十個目あたりから、自分が何を面白いと思っていたのか分からなくなった。']})
+ ]},
+7:{title:'ツッコミの研究',intro:()=>[
+ '4月。桜が散り始めた公園のベンチで、ネタ帳を広げる。',
+ '{P}「ボケがよくなったら、今度はツッコミが追いついてへん」',
+ 'ツッコミは、ボケを笑いに変える最後のひと押しだ。そこが弱ければ、全部が台無しになる。'],
+ choices:()=>[
+ C({label:'名作漫才を文字起こしする',desc:'ツッコミの言葉選びと間を体に入れる。',stats:['neta'],base:80,succ:{neta:5,engi:5},fail:{engi:2},
+  st:['再生、停止、書き取り。気づけばノート一冊が埋まっていた。','「なんでやねん」の一言にも、百通りの温度があると知った。'],
+  ft:['書き写すだけで満足してしまい、自分たちの漫才には何も活かせなかった。']}),
+ C({label:'ワードツッコミを開発する',desc:'例えツッコミで差をつける。外すと寒い。',stats:['neta'],base:64,succ:{neta:9,fame:4},fail:{seishin:-5},
+  st:['{P}「『お前、全自動卵割り機か!』……どう?」','意味は分からないが、腹がよじれるほど笑った。'],
+  ft:['考えた例えを試すたび、{P}が「それ、何に例えてんの?」と真顔で聞いてきた。']}),
+ C({label:'カラオケボックスで発声練習',desc:'声量とテンポの基礎を叩き込む。',stats:['engi'],base:74,succ:{engi:10},fail:{engi:2,naka:-2},
+  st:['三時間、ひたすら「なんでやねん」を叫び続けた。','最後の一発で、隣の部屋から壁ドンが返ってきた。声が通るようになった証拠だ。'],
+  ft:['喉を潰した。翌日、{P}に「声、どこ置いてきてん」と呆れられた。']})
+ ]},
+8:{title:'初めてのネタ合わせ',intro:()=>[
+ '4月の終わり。ネタは書けた。ボケもツッコミも揃った。',
+ 'あとは、二人の呼吸を合わせるだけ――それが一番難しい。',
+ '{P}「来月、初ライブ決まったで」',
+ '心臓が、どくん、と鳴った。'],
+ choices:()=>[
+ C({label:'毎日3時間、徹底的に練習する',desc:'演技力が大きく伸びる。ただし関係はギスギスしがち。',stats:['engi','seishin'],base:75,succ:{engi:10,naka:-3},fail:{seishin:-7},
+  st:['同じ4分を、一日に三十回。最後の一回で、二人の声がぴたりと重なった。','{P}「……今の、気持ちよかったな」'],
+  ft:['疲労で集中力が切れ、同じところで何度もつまずいた。「もうええわ」と、どちらからともなく言った。']}),
+ C({label:'録画して徹底的に分析する',desc:'客観視で演技とネタの両方を磨く。',stats:['neta','engi'],base:80,succ:{engi:8,neta:6},fail:{engi:2},
+  st:['スマホの映像を0.5倍速で見返す。「ここ、半拍遅い」「この顔、いらん」','直すべきところが、面白いほど見えてきた。'],
+  ft:['映像の中の自分が恥ずかしすぎて、まともに見られなかった。']}),
+ C({label:'楽しさ重視で練習する',desc:'コンビ仲と精神力を育てる。ネタの精度は上がりにくい。',stats:['naka'],base:85,succ:{naka:10,seishin:5},fail:{naka:3},
+  st:['途中で何度も脱線して、そのたびに大笑いした。','{P}「こういう時間が、一番ネタになるんかもな」'],
+  ft:['楽しかった。楽しかったが、ネタは一ミリも進んでいなかった。']})
+ ]},
+9:{title:'初ライブ',intro:()=>[
+ '5月。難波の小さなライブハウス。客席は四十人ほど。',
+ '舞台袖から客席を覗く。思っていたよりも客が多い。{P}が小さく息を吐いた。',
+ '{P}「なあ、今日こそ絶対ウケような」',
+ '自分「当たり前やろ。ここまで何ヶ月やってきたと思ってんねん」',
+ '舞台袖から名前が呼ばれた。',
+ '「次、{C}!」'],
+ choices:()=>[
+ C({label:'出囃子と同時に全力で飛び出す',desc:'勢いで客を掴む。空回りすると悲惨。',stats:['engi','seishin'],base:60,succ:{keiken:10,engi:5,fame:3},fail:{seishin:-8,keiken:5},
+  st:['「どうもー! {C}ですー!」','第一声で客席がふっと緩んだ。つかみのボケで、最前列のお姉さんが手を叩いて笑った。','四分後、拍手の中で{P}と目が合った。'],
+  ft:['勢いよく飛び出しすぎて、マイクにぶつかった。笑いは起きた。ネタでは、一度も起きなかった。']}),
+ C({label:'台本どおり丁寧にやる',desc:'練習を信じる堅実策。',stats:['neta'],base:75,succ:{keiken:8,neta:3},fail:{keiken:5,seishin:-4},
+  st:['一言ずつ、練習どおりに。中盤の山場で、客席から「ははっ」と大きな笑いが返ってきた。','派手さはない。でも確かに、届いた。'],
+  ft:['丁寧すぎて、どこか朗読会のようになった。まばらな拍手が、やけに耳に残った。']}),
+ C({label:'客いじりから入る',desc:'場慣れしていれば大ウケ。初舞台には危険な賭け。',stats:['keiken','engi'],base:48,succ:{keiken:12,fame:5,engi:3},fail:{seishin:-10,keiken:4},
+  st:['自分「お兄さん、デート? ……あ、違う? 一人? 一人でお笑い? 最高やん!」','会場が爆発した。そこからは、何を言ってもウケた。'],
+  ft:['いじった客が、本気で嫌そうな顔をした。会場の空気が凍りつき、最後まで解けなかった。']})
+ ]},
+10:{title:'客席が教えてくれたこと',intro:()=>{const g=(S.log.find(l=>l.t===9)||{}).tier;return[
+ '初ライブの翌日。',
+ g==='great'||g==='ok'?'あの笑い声が、まだ耳の奥に残っている。でも、浮かれてはいられない。ウケたところと、ウケなかったところ。その差がはっきり見えたからだ。':'あの沈黙が、まだ耳の奥に残っている。悔しくて、ほとんど眠れなかった。',
+ 'ライブハウスのスタッフが、客のアンケート用紙を束で渡してくれた。',
+ '{P}「……読む? 正直、ちょっと怖いけど」']},
+ choices:()=>[
+ C({label:'アンケートを一枚残らず読む',desc:'厳しい声も全部受け止める。心が強くないと折れる。',stats:['seishin'],base:72,succ:{neta:8,seishin:4},fail:{seishin:-7,neta:2},
+  st:['「ツッコミの声がいい」「後半もっと見たかった」「よく分からなかった」。','全部メモした。批判の一枚一枚が、次のネタの設計図になった。'],
+  ft:['「二度と見たくない」の一行が、どうしても頭から離れなかった。']}),
+ C({label:'ウケた所だけ残して大胆に削る',desc:'ネタを一気に引き締める。削りすぎの危険も。',stats:['neta'],base:68,succ:{neta:11},fail:{neta:-3,seishin:-2},
+  st:['ウケなかった一分半を、ばっさり切った。残った二分半は、驚くほど締まっていた。'],
+  ft:['削りすぎて、話の筋が通らなくなった。元に戻すのに丸二日かかった。']}),
+ C({label:'同期と居酒屋で反省会',desc:'仲間の視点を借りる。仲と経験が伸びる。',stats:['naka','keiken'],base:78,succ:{neta:5,keiken:4,naka:5},fail:{naka:-4},
+  st:['同期のピン芸人が、焼き鳥の串を振りながら言った。「お前ら、二人で喋ってる時が一番おもろいで」','その一言で、ネタの直し方が見えた。'],
+  ft:['酒が進むにつれ、反省会はただの愚痴大会になった。帰り道、{P}とは一言も話さなかった。']})
+ ]},
+11:{title:'ライバル、鉄骨サーカス',intro:()=>[
+ '6月。合同ライブの楽屋。',
+ '隣の鏡の前に、今いちばん勢いのある若手コンビ「鉄骨サーカス」が座っていた。',
+ 'ツッコミの黒田が、鏡越しにこちらを見て笑う。',
+ '黒田「{C}? 聞いたことないな。ま、今日はよろしく」',
+ 'その日、鉄骨サーカスは会場を揺らすほどの爆笑をさらっていった。',
+ '{P}が、握った拳を震わせていた。'],
+ choices:()=>[
+ C({label:'正面から宣戦布告する',desc:'闘志を燃やす。言ったからには引けない。',stats:['seishin'],base:60,succ:{seishin:10,fame:5},fail:{seishin:-6},on:(s,t)=>{if(t==='great'||t==='ok')s.flags.rival='declared'},
+  st:['自分「黒田さん。今年のM-1、俺らが勝ちますんで」','黒田は一瞬目を丸くして、それから心底楽しそうに笑った。','黒田「ええやん。準決で待っとくわ」'],
+  ft:['言おうとした言葉は、喉の奥で詰まった。黒田は「お疲れ」とだけ言って、楽屋を出ていった。']}),
+ C({label:'彼らのネタを徹底研究する',desc:'強さの秘密を盗む。差を知って落ち込む危険も。',stats:['neta'],base:74,succ:{neta:8,engi:3},fail:{neta:2,seishin:-5},
+  st:['鉄骨サーカスのネタを、何度も見返した。ボケの数、間の取り方、展開の速さ。','強い理由が分かった。分かったなら、越えられる。'],
+  ft:['見れば見るほど、自分たちとの差に打ちのめされた。']}),
+ C({label:'今度の自主ライブに誘う',desc:'ライバルを味方に。経験と人脈を得る。',stats:['keiken','naka'],base:64,succ:{keiken:8,naka:3,fame:4},fail:{keiken:4,seishin:-4},on:(s,t)=>{if(t==='great'||t==='ok')s.flags.rival='friend'},
+  st:['黒田「自主ライブ? ……おもろそうやな。出たるわ」','その夜の打ち上げで、黒田は意外なほど真剣に、こちらのネタにダメ出しをくれた。'],
+  ft:['黒田「悪い、その日、テレビの収録やねん」。格の違いを、さらりと見せつけられた。']})
+ ]},
+12:{title:'衝突',intro:()=>{const n=S.stats.naka;return[
+ '6月の終わり。蒸し暑い稽古場。',
+ n>=55?'仲は悪くない。むしろ良すぎるくらいだった。だからこそ、互いに遠慮して言えなかったことが溜まっていた。':'ここ最近、ネタ合わせのたびに空気が重かった。互いの言葉が、少しずつ棘を帯びていた。',
+ '{P}「……なあ。このボケ、ほんまにおもろいと思ってる?」',
+ '自分「どういう意味やねん」',
+ '{P}「そのまんまの意味や。俺、最近ずっと、お前の顔色見ながら漫才してる気がする」',
+ '扇風機の首振りの音だけが、やけに大きく聞こえた。']},
+ choices:()=>[
+ C({label:'本音を全部ぶつけ合う',desc:'雨降って地固まるか、決定的な亀裂か。',stats:['naka'],base:56,succ:{naka:16},fail:{naka:-15},on:(s,t)=>{if(t==='great'||t==='ok')s.flags.bond=true;else s.flags.rift=true},
+  st:['怒鳴り合いは三時間続いた。最後は二人とも声が枯れて、床に座り込んだ。','{P}「……すっきりしたわ」','自分「俺も」。顔を見合わせて、なぜか笑いが止まらなかった。'],
+  ft:['言ってはいけない言葉が、口から出た。{P}は何も言わず、鞄を掴んで稽古場を出ていった。','ドアの閉まる音が、いつまでも耳に残った。']}),
+ C({label:'一晩置いて、手紙を書く',desc:'冷静に気持ちを伝える。照れくささとの戦い。',stats:['naka','seishin'],base:70,succ:{naka:10,seishin:4},fail:{naka:-5},on:(s,t)=>{if(t==='great')s.flags.bond=true},
+  st:['翌日、ネタ帳に挟んだ便箋を、{P}は黙って読んだ。','{P}「……字、汚いな」そう言って、少しだけ目元を拭った。'],
+  ft:['手紙は渡せなかった。鞄の底でくしゃくしゃになったまま、気まずい日々が続いた。']}),
+ C({label:'自分が折れて、ネタを任せる',desc:'波風は立たない。自分の気持ちは押し殺すことに。',stats:['seishin'],base:80,succ:{naka:6,seishin:-3},fail:{naka:-3,seishin:-7},
+  st:['自分「分かった。お前の案でやろう」','{P}は少し驚いた顔をして、それから「ありがとう」と小さく言った。'],
+  ft:['折れたはずなのに、胸の中のもやもやは消えなかった。それは{P}にも伝わっていた。']})
+ ]},
+13:{title:'ネタの改良',intro:()=>[
+ S.flags.rift?'7月。衝突から二週間。会話は減ったが、ネタ合わせだけは続けていた。':'7月。衝突を乗り越えて、稽古場の空気は少し軽くなった。',
+ '予選まで、あと二ヶ月。今のネタで勝てるか――答えは、二人とも分かっていた。',
+ '{P}「このままやと、2回戦で落ちる」',
+ '冷たいけれど、正しい言葉だった。'],
+ choices:()=>[
+ C({label:'4分ジャストに削ぎ落とす',desc:'無駄を一秒残らず消す。',stats:['neta'],base:66,succ:{neta:10},fail:{neta:-4},
+  st:['ストップウォッチを片手に、一語ずつ削る。4分00秒。ぴたりと収まった。','密度が上がったネタは、まるで別物のように走り出した。'],
+  ft:['削ったはずが、肝心のフリまで消していた。ボケが全部、唐突になってしまった。']}),
+ C({label:'後半に大きな展開を足す',desc:'爆発力を手に入れる。構成が崩れる危険も。',stats:['neta'],base:55,succ:{neta:14},fail:{neta:-6,seishin:-3},
+  st:['ラスト一分で、それまでの全ボケが一本につながる。','{P}「鳥肌立ったわ……」二人でしばらく黙り込んだ。'],
+  ft:['展開を足したことで、前半のテンポが死んだ。どこを直しても、つぎはぎにしか見えなかった。']}),
+ C({label:'構成作家志望の友人に見せる',desc:'第三者の目で磨く。仲が試される場面も。',stats:['neta','naka'],base:70,succ:{neta:8,keiken:3},fail:{neta:2,naka:-4},
+  st:['友人は赤ペンで三ヶ所だけ印をつけた。「ここ、順番逆のほうがええ」','入れ替えた瞬間、ネタが一段階跳ねた。'],
+  ft:['友人の指摘をどこまで聞くかで、{P}と意見が割れた。']})
+ ]},
+14:{title:'ライブ漬けの夏',intro:()=>[
+ '7月後半。うだるような暑さの中、劇場とライブハウスを渡り歩く日々。',
+ '{P}「場数や。結局、場数踏んだやつが勝つねん」',
+ 'カレンダーの空白を、どう埋めるか。'],
+ choices:()=>[
+ C({label:'地下ライブに月10本出る',desc:'経験を大量に積む。心身はすり減る。',stats:['keiken','seishin'],base:68,succ:{keiken:14,engi:4,seishin:-4},fail:{keiken:6,seishin:-10},
+  st:['十本目のライブ。客席の空気を、入った瞬間に読めるようになっていた。','笑いの「波」が、肌で分かる。'],
+  ft:['七本目あたりで、ネタを言っている自分を、どこか遠くから眺めているような感覚に陥った。']}),
+ C({label:'老人ホームの営業を回る',desc:'どんな客でも笑わせる力をつける。',stats:['engi'],base:75,succ:{keiken:8,seishin:7},fail:{keiken:4},
+  st:['最前列のおばあちゃんが、入れ歯が外れるほど笑ってくれた。','帰り際、「また来てな」と手を握られた。それだけで一週間戦える気がした。'],
+  ft:['半分以上のお客さんが、途中で眠ってしまった。']}),
+ C({label:'大手劇場のオーディションを受ける',desc:'合格すれば知名度が跳ね上がる。',stats:['engi','keiken'],base:50,succ:{keiken:10,fame:12},fail:{seishin:-8,keiken:3},
+  st:['審査員のプロデューサーが、ネタの途中でペンを置いて笑い出した。','翌週、劇場のメンバー表に{C}の名前が載った。'],
+  ft:['「うーん、まだ早いかな」。三十秒で終わった審査が、何より堪えた。']})
+ ]},
+15:{title:'勝負ネタ',intro:()=>[
+ '8月。M-1予選のエントリーが締め切られた。',
+ 'エントリー番号が書かれたメールを、二人で何度も見返す。',
+ '{P}「……勝負ネタ、どうする」',
+ '一年の全部をぶつける一本。それを、今ここで決めなければならない。'],
+ choices:()=>[
+ C({label:'これまでのベストを磨き上げる',desc:'確実性重視。勝負ネタの完成度は中程度。',stats:['neta'],base:76,succ:{shoubu:7,neta:6},fail:{shoubu:3},
+  st:['半年間ウケ続けたネタの、全ての言葉を見直した。','もう、目をつぶっても4分間を泳ぎ切れる。'],
+  ft:['磨くほどに、ネタの新鮮味が薄れていく気がした。']}),
+ C({label:'完全新作で勝負する',desc:'ハマれば最強の一本。外せば予選は丸腰に。',stats:['neta'],base:50,succ:{shoubu:13,neta:10},fail:{shoubu:1,neta:-3,seishin:-6},
+  st:['三日三晩の末に生まれた新作を、初めて客前でかけた。','オチの瞬間、劇場の空気が割れるような音がした。'],
+  ft:['新作は、ウケなかった。正確には、ウケる気配すらなかった。']}),
+ C({label:'二人の実話をネタにする',desc:'コンビの物語を笑いに。仲が深いほど刺さる。',stats:['naka'],base:62,succ:{shoubu:10,naka:6},fail:{shoubu:3,naka:-4},
+  st:['出会った日のこと、喧嘩した夜のこと。全部、ボケにした。','{P}「これ、俺らにしかできへんネタやな」'],
+  ft:['実話をネタにしたら、言わなくていい過去まで掘り返してしまった。']})
+ ]},
+16:{title:'夏の最終調整',intro:()=>[
+ '8月の終わり。1回戦まで、あと二週間。',
+ '{P}の実家がある海辺の町で、二人きりの合宿。',
+ '夜、縁側でスイカをかじりながら、{P}がぽつりと言った。',
+ '{P}「なあ。もし1回戦で落ちたら、どうする?」',
+ '答えは決まっていた。でも、口には出さなかった。'],
+ choices:()=>[
+ C({label:'早朝の浜辺で通し稽古100回',desc:'体に叩き込む。仕上がりは最高潮に。',stats:['engi','seishin'],base:64,succ:{engi:10,seishin:5,shoubu:2},fail:{engi:3,seishin:-6},
+  st:['朝焼けの浜辺。百回目の「もうええわ」に、散歩中の犬が吠えて応えた。','二人とも砂まみれで、大笑いした。'],
+  ft:['五十回を超えたところで、二人とも声が出なくなった。']}),
+ C({label:'尊敬する先輩に見てもらう',desc:'プロの目でネタを仕上げる。厳しさに耐えられるか。',stats:['keiken'],base:62,succ:{neta:6,engi:5,shoubu:2},fail:{seishin:-7},
+  st:['先輩はネタを見終わると、たった一言だけ言った。「最後の一言、半拍早く入れ」','その半拍で、ネタが化けた。'],
+  ft:['「このままやと、2回戦やな」。先輩の言葉が、帰りの電車でずっと響いていた。']}),
+ C({label:'あえて休み、海で遊ぶ',desc:'心と関係を整える。休む勇気も実力のうち。',stats:['naka'],base:80,succ:{naka:10,seishin:10},fail:{naka:3,seishin:-3},
+  st:['ネタのことは一日だけ忘れた。夕暮れの海に向かって、二人で意味もなく叫んだ。','帰りの電車、{P}は肩にもたれて眠っていた。'],
+  ft:['遊んでいても、頭の片隅でネタのことを考えてしまう。結局、どちらも中途半端だった。']})
+ ]},
+/* 予選ラウンド */
+17:{round:0,title:'M-1グランプリ2026　1回戦',intro:()=>[
+ '9月。M-1グランプリ2026、1回戦。会場は大阪の小さなホール。',
+ 'エントリー数は過去最多と噂されていた。廊下には出番を待つ芸人がずらりと並び、壁に向かってネタを呟いている。',
+ '持ち時間は2分。ここで半分以上が消える。',
+ '{P}「……手ぇ冷たいわ。お前は?」',
+ '自分の手も、氷みたいだった。'],
+ choices:[
+  {label:'鉄板ネタの短縮版で確実に',desc:'一番ウケてきたくだりだけを2分に詰める。',strat:'safe'},
+  {label:'1回戦から勝負ネタをぶつける',desc:'爆発力はある。ただし2分に収まらない危険も。',strat:'attack'},
+  {label:'出番直前まで何も考えない',desc:'精神力が高いほど効く無心の策。',strat:'mental'}],
+ pass:['つかみのボケで、前列の客が吹き出した。そこからは早かった。','2分はあっという間に過ぎ、袖に戻ると{P}が拳を差し出してきた。','翌日、合格者一覧に{C}の名前があった。'],
+ great:['笑い声が、ホールの後ろの壁に跳ね返ってきた。','審査員席のペンが止まり、顔が上がるのが見えた。','合格者一覧には{C}の名前と、「ウケ」の印がついていた。'],
+ fail:['ボケが一つ、空を切った。立て直そうとして早口になる。','気づけば、タイムアップのライトが点いていた。','翌日、合格者一覧のどこを探しても、{C}の名前はなかった。']},
+18:{round:1,title:'2回戦',intro:()=>[
+ '1回戦突破の喜びは、三日で消えた。2回戦の持ち時間は3分。審査は格段に厳しくなる。',
+ '控室のモニターに、前の組の漫才が映っている。客席は温まっているのに、なぜか自分たちの番だけ冷える気がしてならない。',
+ '{P}「3分あったら、あのくだり入れられるな」',
+ '入れるかどうか――それが今日の分かれ道だった。'],
+ choices:[
+  {label:'3分の完成版をそのまま',desc:'何百回も回した形を信じる。',strat:'safe'},
+  {label:'入れたばかりの新くだりを試す',desc:'当たれば会場をさらう。外せば崩れる。',strat:'attack'},
+  {label:'掛け合いの呼吸で客を巻き込む',desc:'コンビ仲が高いほど効く。',strat:'pair'}],
+ pass:['新しいくだりの前で、{P}と一瞬目が合った。','「行くで」。声に出さずとも分かった。','3分後、拍手の中で舞台を降りた。2回戦、突破。'],
+ great:['客席の笑いが、途中で拍手に変わった。','袖で見ていた他の芸人たちが、ざわついているのが分かった。','2回戦、文句なしの突破。'],
+ fail:['二つ目の山場で、{P}が言葉に詰まった。','フォローしようとした自分の声も、上ずっていた。','結果発表の掲示板の前で、二人とも長い間動けなかった。']},
+19:{round:2,title:'3回戦',intro:()=>[
+ '10月。3回戦。ここから先は、"面白いだけ"では残れない。',
+ '会場は大阪・なんばの大劇場。前説の芸人が「今日は豊作ですねぇ」と笑った。',
+ S.flags.rival==='declared'?'廊下ですれ違いざま、鉄骨サーカスの黒田が言った。「準決で待っとるって言うたやろ。こんなとこで落ちんなよ」':S.flags.rival==='friend'?'鉄骨サーカスの黒田から、短いメッセージが届いていた。「お前らなら行ける」':'出番表を見ると、知っている名前がずいぶん減っていた。',
+ '{P}が、深く息を吸った。'],
+ choices:[
+  {label:'楽屋で目を閉じ、通しをイメージ',desc:'集中力で勝負。精神力が鍵。',strat:'mental'},
+  {label:'客席の空気に合わせて間を調整',desc:'安定重視。崩れにくい。',strat:'safe'},
+  {label:'ボケの数を倍にした改訂版',desc:'手数で押し切る攻めの一手。',strat:'attack'}],
+ pass:['大劇場の客席は、思ったよりずっと近かった。','笑いの波に乗って、二人の声がどこまでも伸びていく。','3回戦、突破。準々決勝が、見えた。'],
+ great:['最後のツッコミの後、劇場全体から「おおっ」という声が漏れた。','笑いではない。それは、感嘆だった。','3回戦、圧巻の突破。SNSに「{C}って誰?」という投稿が並び始めた。'],
+ fail:['悪くはなかった。ただ、よくもなかった。','劇場を出ると、秋の夜風がひどく冷たかった。','3回戦敗退。']},
+20:{round:3,title:'準々決勝',intro:()=>[
+ '準々決勝。テレビで見ていた"あの舞台"が、手の届く距離に見えてきた。',
+ 'ここを抜ければ準決勝。決勝の、一歩手前だ。',
+ '袖の暗がりで、{P}が台本を丸めて握りしめている。',
+ '{P}「……一年前の俺らに、見せたいな。この景色」'],
+ choices:[
+  {label:'勝負ネタを一言一句そのまま',desc:'積み上げた完成度で押し切る。',strat:'safe'},
+  {label:'互いの目を見て、呼吸で合わせる',desc:'コンビの絆に賭ける。',strat:'pair'},
+  {label:'最後のオチを、その場で強くする',desc:'土壇場のアドリブ。大化けか、大事故か。',strat:'attack'}],
+ pass:['4分間、一度も客席の集中が切れなかった。','袖に戻った瞬間、{P}がその場にしゃがみ込んだ。','{P}「……準決や。準決やで、俺ら」'],
+ great:['オチの一言に、客席が椅子から転げ落ちそうなほど揺れた。','審査員の一人が、思わず手を叩いているのが見えた。','準々決勝、トップ通過の噂が流れた。'],
+ fail:['最後のオチが、わずかに届かなかった。','ほんの数センチの差。でもその数センチが、果てしなく遠かった。','準々決勝敗退。']},
+21:{round:4,title:'準決勝',intro:()=>[
+ '11月。東京。M-1グランプリ2026、準決勝。',
+ 'ここに残っているのは、テレビで見る名前ばかりだ。モニター越しの客席は、静かに、しかし貪欲に笑いを待っている。',
+ '決勝に進めるのは、わずか9組。',
+ S.flags.rival==='declared'?'出番表の二つ前に「鉄骨サーカス」の名前があった。約束どおり、ここで待っていた。':'',
+ '{P}「……なあ。ここまで来れたん、正直、奇跡やと思ってる」',
+ '自分「奇跡やったら、もう一回起こしたらええ」'].filter(Boolean),
+ choices:[
+  {label:'積み上げてきた完成形を信じる',desc:'ブレない強さで勝負。',strat:'safe'},
+  {label:'準決勝のためだけの新展開',desc:'審査員の想像を超えにいく。',strat:'attack'},
+  {label:'この一年を思い出し、腹を括る',desc:'精神力がすべてを決める。',strat:'mental'}],
+ pass:['舞台に出た瞬間、不思議と何も怖くなかった。','一年分の稽古が、勝手に口から出ていく。','気づけば、割れるような拍手の中にいた。'],
+ great:['笑いが、笑いを呼ぶ。止まらない。','{P}の声が震えていた。たぶん、自分も。','この4分間は、間違いなく人生で最高の漫才だった。'],
+ fail:['手応えは、あった。','でも、ここにいる全員に、手応えはあった。','決勝進出者の発表まで、一睡もできなかった。']},
+22:{title:'',intro:()=>[],choices:()=>[]},
+23:{title:'決勝前夜まで',intro:()=>[
+ '決勝まで、あと一週間。',
+ '劇場の出番は全部断った。毎日、朝から晩まで二人でネタを回す。',
+ S.revival?'敗者復活から這い上がった勢いは、まだ身体の中で燃えていた。':'決勝進出者の会見で浴びたフラッシュの眩しさが、まだ目の奥に残っている。',
+ S.flags.bond?'{P}「……お前と組んでよかったわ。まだ言うの、早いか」':S.flags.rift?'会話は必要最低限。それでも、ネタ合わせだけは一日も休まなかった。':'{P}「緊張するな、言われても無理やな」',
+ '自分「せやな。でも、緊張してるってことは、本気ってことや」'],
+ choices:()=>[
+ C({label:'ネタを一言一句見直す',desc:'完成度を最後まで上げる。',stats:['neta'],base:70,succ:{neta:5,shoubu:2},fail:{seishin:-5},
+  st:['助詞ひとつ、「が」を「は」に変えた。それだけで、笑いの位置がはっきりした。'],
+  ft:['いじればいじるほど、どこが面白かったのか分からなくなった。結局、元に戻した。']}),
+ C({label:'二人で、思い出の場所へ',desc:'原点に立ち返り、絆と心を整える。',stats:['naka'],base:76,succ:{naka:8,seishin:8},fail:{naka:-2},on:(s,t)=>{if(t==='great')s.flags.bond=true},
+  st:[`{P}と初めて組もうと決めた、あの場所。${S.pt.origin}だった頃の話を、久しぶりにした。`,'{P}「ここから始まったんやな」','言葉はそれだけで十分だった。'],
+  ft:['思い出の場所は、もう別の店になっていた。二人で苦笑いした。']}),
+ C({label:'決勝の映像でイメージトレーニング',desc:'大舞台の空気に慣れておく。',stats:['seishin'],base:66,succ:{seishin:12},fail:{seishin:-5},
+  st:['過去の決勝を何本も見た。せり上がり、出囃子、審査員席。','頭の中で、もう何度も決勝の舞台に立っていた。'],
+  ft:['映像を見れば見るほど、あの舞台の大きさに足がすくんだ。']})
+ ]},
+24:{title:'M-1グランプリ2026　決勝',intro:()=>[
+ '12月。M-1グランプリ2026、決勝。',
+ 'スタジオの空気は、テレビで見るよりずっと冷たく、ずっと熱かった。',
+ 'せり上がりの裏で出番を待つ。床越しに、客席のどよめきが足の裏に伝わってくる。',
+ '持ちネタは二本。どちらを一本目にするか――最後の作戦会議だ。',
+ '{P}「どうする。最強のやつ、先に出すか?」'],
+ choices:[]}
+};
+const T22_PASS={title:'決勝進出者発表',intro:()=>[
+ '準決勝の翌日。決勝進出者発表の会見場。',
+ 'フラッシュの中、MCが一組ずつ名前を読み上げていく。名前が呼ばれるたび、どこかで誰かが崩れ落ちる。',
+ '八組目が呼ばれた。まだ、{C}の名前はない。',
+ '――最後の一組。',
+ 'MC「……{C}!」',
+ '頭が真っ白になった。'],
+ choices:()=>[
+ C({label:'{P}と抱き合って泣く',desc:'感情のままに。絆がさらに深まる。',stats:['naka'],base:85,succ:{naka:8,seishin:4},fail:{naka:3,seishin:-2},
+  st:['気づいたら、{P}にしがみついていた。','{P}「アホ、カメラ回ってるって……」そう言う{P}の顔も、ぐしゃぐしゃだった。'],
+  ft:['抱き合おうとして、お互い同じ方向に避けた。会見場に微妙な笑いが起きた。']}),
+ C({label:'カメラに向かって一発ボケる',desc:'全国に名前を売るチャンス。',stats:['engi','seishin'],base:58,succ:{fame:14,keiken:3},fail:{seishin:-6,fame:3},
+  st:['マイクを奪って一言。会見場の記者たちが、ペンを止めて笑った。','そのシーンは、その日のうちに百万回再生された。'],
+  ft:['渾身のボケは、フラッシュの音にかき消された。']}),
+ C({label:'静かに頭を下げる',desc:'浮かれず、決勝だけを見据える。',stats:['seishin'],base:80,succ:{seishin:10},fail:{seishin:2},
+  st:['深く、深く頭を下げた。顔を上げたとき、もう心は決勝の舞台にあった。'],
+  ft:['冷静なふりをしたが、手の震えは止まらなかった。']})
+ ]};
+const T22_REV={title:'敗者復活戦',intro:()=>[
+ '準決勝の結果発表。{C}の名前は、最後まで呼ばれなかった。',
+ '帰りの新幹線、二人とも窓の外ばかり見ていた。',
+ 'でも、まだ一つだけ道が残っている。――敗者復活戦。',
+ '準決勝で敗れた芸人たちが、最後の一枠を奪い合う。',
+ '{P}「……やるやろ?」',
+ '自分「当たり前や」'],
+ choices:[
+  {label:'準決勝と同じネタを、精度を上げて',desc:'悔しさを完成度に変える。',strat:'safe'},
+  {label:'全部ひっくり返す新ネタ',desc:'誰も予想しない一本で票をさらう。',strat:'attack'},
+  {label:'寒空の下、客と一緒に盛り上がる',desc:'コンビの熱量で勝負。',strat:'pair'}],
+ pass:['結果発表。司会者が封筒を開く。','「敗者復活は――{C}!」','叫び声を上げたのが自分なのか{P}なのか、もう分からなかった。'],
+ great:['ネタの途中から、客席の手拍子が鳴り止まなかった。','「敗者復活は――{C}!」','圧倒的な票数だったと、後から聞いた。'],
+ fail:['最後の一枠は、別のコンビの手に渡った。','{P}は、夜空を見上げたまま動かなかった。','今年のM-1が、終わった。']};
+
+/* ========== ランダムイベント ========== */
+const EVENTS=[
+ {id:'buzz',once:1,cond:s=>s.turn>=5&&(s.stats.neta>=35||s.stats.keiken>=28),w:1.2,title:'ネタがSNSでバズる',
+  text:['夜中、{P}から着信が鳴り止まない。','{P}「おい! 見たか!? ライブの切り抜き、めっちゃ回ってんで!」','再生回数は、一晩で五十万を超えていた。'],eff:{fame:15,seishin:5}},
+ {id:'praise',once:1,cond:s=>s.turn>=7&&s.stats.keiken>=24,title:'人気芸人に褒められる',
+  text:['劇場の廊下で、テレビで毎日見る大先輩に呼び止められた。','先輩「自分ら、おもろいな。続けや」','その一言だけで、一ヶ月はご飯が食べられる気がした。'],eff:{neta:5,seishin:8,fame:3}},
+ {id:'forget',cond:s=>s.turn>=9,title:'相方がネタを忘れる',
+  text:['ライブ本番。{P}の目が、ふっと泳いだ。','――飛んだ。','とっさにアドリブで繋いだ。客は気づかなかった。でも楽屋に戻ると、{P}は壁を殴った。'],eff:{keiken:4,naka:-5,seishin:-4}},
+ {id:'clash',cond:s=>s.turn>=4&&s.stats.naka<55,title:'すれ違い',
+  text:['些細なことで口論になった。待ち合わせ時間、ネタの一言、メッセージの返信の遅さ。','{P}「もうええわ」','漫才の締めの言葉が、こんなに冷たく聞こえたのは初めてだった。'],eff:{naka:-8}},
+ {id:'bakusho',cond:s=>s.turn>=9&&s.stats.engi>=40,title:'ライブで大爆笑',
+  text:['その夜は、何かが違った。','一つ目のボケから客席が揺れ、最後は笑い声でツッコミが聞こえないほどだった。','{P}「……これや。この感じや」'],eff:{keiken:8,seishin:6,fame:5}},
+ {id:'samui',cond:s=>s.turn>=9,title:'客席がほとんど笑わない',
+  text:['平日昼のライブ。客席は七人。','四分間、聞こえたのは自分たちの声と、空調の音だけだった。','それでも、最後まで漫才をやりきった。'],eff:{seishin:-8,keiken:5}},
+ {id:'kaburi',once:1,cond:s=>s.turn>=8&&s.turn<=15,title:'ネタを先に披露される',
+  text:['テレビをつけると、売れっ子コンビが、自分たちとそっくりな設定の漫才をしていた。','偶然だ。分かっている。でも、もうあのネタは使えない。','{P}「……書き直そか」'],eff:{neta:-7,seishin:-4}},
+ {id:'enjo',once:1,cond:s=>s.genre==='doku'&&s.turn>=7,w:1.5,title:'毒舌ネタが炎上',
+  text:['ライブで言った一言が切り抜かれ、SNSで炎上した。','「言い過ぎ」「でも笑った」。賛否が真っ二つに割れる。','{P}「……燃えるってことは、届いてるってことや」'],eff:{fame:12,seishin:-8}},
+ {id:'oiteke',once:1,cond:s=>s.genre==='surreal'&&s.turn>=9&&s.turn<=14,w:1.5,title:'客席を置き去りにする',
+  text:['シュールな世界観に、客席が完全についてこられなかった。','ところが終演後、構成作家の一人が名刺を差し出してきた。','「今日の客には早すぎた。でも、準決の客には刺さるで」'],eff:{seishin:-6,neta:6}},
+ {id:'konto',once:1,cond:s=>s.genre==='conte'&&s.turn>=9,title:'小道具なしの神芝居',
+  text:['マイク一本で、劇場が一瞬で病院の待合室になった。','客席の最前列の子どもが「ほんまに病院や」と呟いた。'],eff:{engi:6,keiken:4}},
+ {id:'senpai',once:1,cond:s=>s.turn>=3,title:'先輩のおごり',
+  text:['馴染みの先輩が、焼肉に連れていってくれた。','先輩「売れたら、後輩におごったれよ」','二人で、皿まで舐めるように食べた。'],eff:{seishin:6,naka:4}},
+ {id:'baito',once:1,cond:s=>s.turn>=4,title:'バイトをクビになる',
+  text:['ネタ合わせで遅刻が続き、ついにバイトをクビになった。','財布の中身は、三千二百円。','でも、ネタを書く時間だけは、たっぷりできた。'],eff:{seishin:-6,neta:4}},
+ {id:'tv',once:1,cond:s=>s.turn>=8&&s.fame>=18,w:1.4,title:'テレビ出演のオファー',
+  text:['マネージャーから電話。','「深夜のネタ番組から、オファー来てるで。ただ、収録日が予選前の大事な時期やねんけど」','{P}が、こちらの顔をじっと見ている。'],
+  choices:[
+   {label:'受ける。チャンスは逃さない',desc:'知名度が大きく伸びる。ネタ作りの時間は削られる。',stats:['engi'],base:70,succ:{fame:20,keiken:6,neta:-3},fail:{fame:6,seishin:-6},on:(s,t)=>{s.flags.tv=true},
+    st:['スタジオの照明の下で、二人は堂々と漫才をやりきった。','放送翌日、劇場の出待ちが三人増えていた。'],ft:['緊張で、いつものテンポが出なかった。放送では、ネタの半分がカットされていた。']},
+   {label:'断る。今はM-1だけを見る',desc:'目の前のネタに集中する。',stats:['seishin'],base:88,succ:{neta:6,seishin:4},fail:{seishin:-3},
+    st:['電話を切ったあと、{P}が黙って頷いた。','その夜、ネタは二ページ進んだ。'],ft:['断った後で、「もったいなかったかな」という気持ちが何度も湧いてきた。']}]},
+ {id:'quit',once:1,cond:s=>s.turn>=8&&s.turn<=16&&s.stats.naka<48&&!s.flags.bond,w:1.6,title:'相方が辞めたいと言い出す',
+  text:['稽古の帰り道。{P}が足を止めた。','{P}「……なあ。俺、芸人辞めようと思ってる」','街灯の下で、{P}の顔がよく見えなかった。','{P}「親にも言われててん。もう、ええ歳やろって」'],
+  choices:[
+   {label:'必死に引き止める',desc:'本気の言葉をぶつける。大失敗すると……。',stats:['naka'],base:62,succ:{naka:14},fail:{naka:-8,seishin:-6},on:(s,t)=>{if(t==='great'||t==='ok'){s.flags.bond=true;s.flags.rift=false}if(t==='bad')s.flags.retired=true},
+    st:['自分「お前とやないと、意味ないねん!」','叫んだ声が、夜の商店街に響いた。','{P}は長い間黙って、それから小さく笑った。「……ずるいな、それ」'],ft:['言葉は、届かなかった。それでも{P}は「……もうちょっとだけ考える」と言った。'],bt:['自分の言葉は、空回りするばかりだった。','{P}「ごめん。もう、決めたんや」','{P}は、一度も振り返らずに歩いていった。']},
+   {label:'一週間、答えを待つ',desc:'相方の意思を尊重する。',stats:['naka','seishin'],base:68,succ:{naka:8,seishin:5},fail:{naka:-6},on:(s,t)=>{if(t==='bad')s.flags.retired=true},
+    st:['一週間後、稽古場のドアが開いた。','{P}「……ネタ、書いてきた」','それ以上、何も聞かなかった。'],ft:['一週間後、{P}は戻ってきた。ただ、目にはまだ迷いが残っていた。'],bt:['一週間後に届いたのは、短いメッセージだった。','「今までありがとう」']}]}
+];
+
+/* ========== 計算 ========== */
+function rateOf(c){const v=c.stats.reduce((a,k)=>a+S.stats[k],0)/c.stats.length;return clamp(Math.round(c.base+(v-40)*.35+tagMod(c._tag)),5,95)}
+function prep(list,key){return list.map((c,i)=>({...c,_tag:tagOf(c,i,key)}))}
+function effS(c,which){const d={...c[which]};const td=S.pt&&c._tag&&PERS[S.pt.pers].tagD&&PERS[S.pt.pers].tagD[c._tag];if(td)for(const k in td)d[k]=(d[k]||0)+td[k];return d}
+function modD(d){const o={};const pe=S.pt?PERS[S.pt.pers]:{};const tal=S.pt?S.pt.talents.map(t=>TALENTS[t].st):[];
+  for(const k in d){let v=d[k];if(!v){continue}
+    if(v>0&&tal.includes(k))v*=1.25;
+    if(k==='naka'&&v>0&&pe.naka)v*=pe.naka;
+    if(k==='seishin'&&v<0&&pe.sLoss)v*=pe.sLoss;
+    if(k==='seishin'&&v>0&&pe.sGain)v*=pe.sGain;
+    if(k==='fame'&&v>0&&S.genre==='doku')v*=1.3;
+    o[k]=Math.round(v)}return o}
+function tierOf(r,p,gz){if(r<p*gz)return'great';if(r<p)return'ok';if(r>=p+(100-p)*.7)return'bad';return'ng'}
+function styleBonus(stage){const s=S.stats;let b=0;const g=S.genre;if(!g)return 0;const G=GENRES[g];
+  if(stage<5)b+=G.aud[stage];
+  b+=(s[G.key]-60)*.08;
+  if(S.pt)b+=S.pt.aff[g]*2;
+  if(S.role==='double')b+=g==='surreal'?3:(s.neta>=60?1:-2);
+  if(S.role==='tsukkomi'&&g==='doku')b+=1;
+  return b}
+function audMark(stage){if(!S.genre)return'';const v=GENRES[S.genre].aud[stage];return v>=2?'◎':v===1?'○':v===0?'－':v>=-1?'△':'×'}
+const TAGS={2:0,5:['write','write','analysis'],6:['stage','analysis','write'],7:['analysis','write','practice'],8:['practice','analysis','fun'],9:['stage','practice','stage'],10:['analysis','write','fun'],11:['stage','analysis','fun'],12:['stage','write','fun'],13:['write','write','analysis'],14:['stage','fun','stage'],15:['write','write','fun'],16:['practice','analysis','fun'],22:['fun','stage','practice'],23:['analysis','fun','practice'],tv:['stage','write'],quit:['fun','fun']};
+function tagOf(c,i,key){if(c.tag)return c.tag;const t=TAGS[key];return Array.isArray(t)?t[i]:null}
+function tagMod(tag){return S.pt&&tag?(PERS[S.pt.pers].tag[tag]||0):0}
+function power(stage,strat){const s=S.stats;
+  let p=s.neta*.30+s.engi*.24+s.naka*.12+s.keiken*.17+s.seishin*.17+S.shoubu+styleBonus(stage);
+  if(S.flags.bond)p+=2; if(S.flags.rift)p-=3;
+  if(S.flags.rival==='declared'&&stage===4&&strat==='mental')p+=3;
+  if(S.flags.rival==='friend'&&stage===3)p+=2;
+  if(strat==='safe')p+=3; if(strat==='attack')p-=2;
+  if(strat==='mental')p+=(s.seishin-50)*.15; if(strat==='pair')p+=(s.naka-50)*.15;
+  return p}
+function roundProb(stage,strat,rev){const D=rev?83:ROUND_D[stage];const p=1/(1+Math.exp(-(power(stage,strat)-D)/6));return clamp(Math.round(p*100),4,rev?60:96)}
+function gzOf(strat){return (strat==='safe'?.1:strat==='attack'?.35:.2)+(S&&S.genre==='surreal'?.1:0)}
+
+function applyD(d){d=modD(d);const out={};for(const k in d){const v=d[k];if(!v)continue;
+  if(k==='fame'){S.fame=clamp(S.fame+v,0,100)}else if(k==='shoubu'){S.shoubu=clamp(S.shoubu+v,0,16)}else{S.stats[k]=clamp(S.stats[k]+v,0,100)}
+  out[k]=(out[k]||0)+v}return out}
+function tierD(c0,tier){let d={};const c={succ:effS(c0,'succ'),fail:effS(c0,'fail')};
+  if(tier==='great'){for(const k in c.succ){const v=c.succ[k];d[k]=v>0?Math.round(v*1.5):v}d.seishin=(d.seishin||0)+3}
+  else if(tier==='ok')d={...c.succ};
+  else if(tier==='ng')d={...c.fail};
+  else{for(const k in c.fail){const v=c.fail[k];d[k]=v<0?Math.round(v*1.5):Math.floor(v/2)}d.seishin=(d.seishin||0)-3}
+  return d}
+const effTxt=d=>Object.entries(d).filter(([k,v])=>v).map(([k,v])=>`${SN[k]}${v>0?'+':''}${v}`).join(' ');
+
+/* ========== 保存 ========== */
+function save(){try{localStorage.setItem(AUTO,JSON.stringify(S))}catch(e){}}
+function loadKey(k){try{const t=localStorage.getItem(k);return t?JSON.parse(t):null}catch(e){return null}}
+window.claude?.hot?.snapshot?.(()=>S?{S}:{});
+
+/* ========== 描画 ========== */
+const RES={great:'大成功',ok:'成功',ng:'失敗',bad:'大失敗',ev:'イベント'};
+function paras(arr){return arr.filter(x=>x!=null&&x!=='').map((t,i)=>{t=fmt(t);const m=t.match(/^([^「」\s]{1,8})「(.*)」$/);const d=`style="animation-delay:${i*.12}s"`;
+  if(m)return`<p class="say" ${d}><span class="who">${esc(m[1])}</span>「${esc(m[2])}」</p>`;
+  if(/^(MC|「)/.test(t)&&t.length<26)return`<p class="big" ${d}>${esc(t)}</p>`;
+  return`<p ${d}>${esc(t)}</p>`}).join('')}
+function dateOf(t){const m=Math.ceil(t/2);return`${m}月 ${t%2?'前半':'後半'}`}
+let prevStats=null;
+function renderHeader(){
+  $('#hdr').classList.remove('hidden');
+  const t=Math.min(S.turn,24);
+  $('#hDate').textContent='2026年 '+dateOf(t);
+  $('#hTurn').textContent=`TURN ${String(t).padStart(2,'0')} / 24`;
+  $('#hProg').style.width=(t/24*100)+'%';
+  $('#stats').innerHTML=STATS.map(([k,,sh])=>{const v=S.stats[k];const fl=prevStats&&prevStats[k]!==v?' flash':'';return`<div class="st${v<25?' low':''}${fl}"><div>${sh}</div><div class="v">${v}</div><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('');
+  prevStats={...S.stats};
+  $('#statsX').innerHTML=STATS.map(([k,n])=>`<div>${n}：<b>${S.stats[k]}</b></div>`).join('')+
+   `<div>知名度：<b>${S.fame}</b>　勝負ネタ：<b>${S.shoubu}</b></div><div>コンビ：<b>${esc(S.combo||'未定')}</b></div>`+
+   `<div>ジャンル：<b>${GN(S.genre)}</b>／役割：<b>${{boke:'自分がボケ',tsukkomi:'自分がツッコミ',double:'ダブルボケ'}[S.role]||'未定'}</b></div>`+
+   (S.pt?`<div style="border-top:1px solid var(--line);padding-top:6px;margin-top:4px">相方：<b>${esc(S.pt.full)}</b>（${esc(S.pt.origin)}）<br>性格：<b>${PERS[S.pt.pers].n}</b>　才能：<b>${S.pt.talents.map(t=>TALENTS[t].n).join('・')}</b><br>攻略：${PERS[S.pt.pers].hint}<br>好む行動：${Object.entries(PERS[S.pt.pers].tag).map(([k,v])=>`${TAGN[k]}${v>0?'+':''}${v}%`).join(' ')}<br>ジャンル相性：${GK.map(g=>`${GENRES[g].n}${affMark(S.pt.aff[g])}`).join(' ')}</div>`:'');
+}
+function renderLog(){
+  $('#logWrap').classList.remove('hidden');
+  $('#logList').innerHTML=S.log.slice().reverse().map(l=>`<div class="lg"><span class="t">${l.t<=24?'T'+String(l.t).padStart(2,'0'):'END'}</span><span>${esc(l.label)}${l.d?`<br><small style="color:var(--mute)">${esc(l.d)}</small>`:''}</span><span class="r ${l.tier}">${RES[l.tier]||esc(l.tier)}</span></div>`).join('')||'<div class="note">まだ記録はありません</div>';
+}
+function show(id){['#title','#game'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function curTurn(){if(S.turn===22)return S.flags.sfFailed?T22_REV:T22_PASS;return TURNS[S.turn]}
+function isRound(t){return t.round!==undefined||t===T22_REV}
+
+function render(){
+  save();
+  if(S.phase==='ending')return renderEnding();
+  show('#game');renderHeader();renderLog();
+  const T=curTurn();
+  $('#gChap').textContent=CHAP(S.turn);
+  $('#gExtra').innerHTML='';
+  if(S.phase==='turn'){
+    $('#gTitle').textContent=fmt(T.title);
+    $('#gStory').innerHTML=paras(T.intro());
+    if(S.turn===24)return renderFinalChoices();
+    if(isRound(T))return renderRoundChoices(T);
+    if(S.turn===23){$('#gExtra').innerHTML=`<div class="note" style="margin-top:12px">▼ 決勝の審査員が発表された。評価傾向と、{C}（${GN(S.genre)}）との相性</div>`.replace('{C}',esc(S.combo))+judgePanel()}
+    if(S.turn===2){$('#gExtra').innerHTML=`<style>.nm{margin-top:14px;background:var(--p1);border:1px solid var(--gold);border-radius:14px;padding:14px}.nm label{font-size:13px;color:var(--gold)}.nm div{display:flex;gap:8px;margin-top:6px}.nm input{flex:1;min-height:48px;font:700 18px inherit;font-family:inherit;color:var(--ink);background:#0b0a0d;border:1px solid var(--line);border-radius:10px;padding:0 12px}.nm input:focus{outline:2px solid var(--gold)}.nm button{min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--p2);font-size:14px}</style><div class="nm"><label for="comboIn">コンビ名（14文字まで）</label><div><input id="comboIn" maxlength="14" autocomplete="off" placeholder="例：ミッドナイト定食" value="${esc(S.comboDraft||'')}"><button id="comboRnd" type="button">おまかせ</button></div></div>`;
+      const ci=$('#comboIn');if(ci){ci.oninput=e=>{S.comboDraft=e.target.value};$('#comboRnd').onclick=()=>{const v=NAME_IDEAS[rnd(0,NAME_IDEAS.length-1)];ci.value=v;S.comboDraft=v}}}
+    renderChoices(prep(T.choices(),S.turn),i=>pick(i));
+  }else if(S.phase==='result'||S.phase==='evresult'){
+    const p=S.pending;
+    $('#gTitle').textContent=p.title;
+    $('#gStory').innerHTML=`<span class="tag ${p.tier}">${RES[p.tier]}　（出目 ${p.roll} ／ 成功率 ${p.rate}%）</span>`+paras(p.text)+deltaHTML(p.d);
+    $('#gChoices').innerHTML=`<button class="btn nextb" id="nx">${p.nextLabel||'次へ'}</button>`;
+    $('#nx').onclick=afterResult;
+  }else if(S.phase==='event'){
+    const e=EVENTS.find(x=>x.id===S.event.id);
+    $('#gTitle').textContent=e.title;
+    $('#gStory').innerHTML=`<span class="tag ev">RANDOM EVENT</span>`+paras(e.text)+(S.event.d?deltaHTML(S.event.d):'');
+    if(e.choices)renderChoices(prep(e.choices,e.id),i=>pickEvent(i));
+    else{$('#gChoices').innerHTML=`<button class="btn nextb" id="nx">次へ</button>`;$('#nx').onclick=()=>{S.event=null;advance()}}
+  }else if(S.phase==='finalshow'){renderFinalShow()}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function deltaHTML(d){if(!d)return'';const e=Object.entries(d).filter(([k,v])=>v);if(!e.length)return'<div class="deltas"><span class="dl">能力変化なし</span></div>';
+  return`<div class="deltas">${e.map(([k,v])=>`<span class="dl ${v>0?'up':'dn'}">${SN[k]} ${v>0?'+':''}${v}</span>`).join('')}</div>`}
+function renderChoices(list,cb){
+  $('#gChoices').innerHTML=list.map((c,i)=>{const r=rateOf(c);const g=Math.round(r*.2),b=Math.round((100-r)*.3);
+   return`<button class="ch" data-i="${i}" style="animation-delay:${.3+i*.1}s"><span class="k"></span><div class="lb">${esc(fmt(c.label))}</div><div class="rt"><b>${r}%</b><span>成功率</span></div><div class="ds">${esc(fmt(c.desc))}</div>
+   <div class="ef"><em>成功：${esc(effTxt(modD(effS(c,'succ'))))}</em>　<i>失敗：${esc(effTxt(modD(effS(c,'fail')))||'変化小')}</i><br>大成功 ${g}% ／ 大失敗 ${b}%　判定：${c.stats.map(k=>SN[k]).join('・')}${c._tag?`<br>行動：${TAGN[c._tag]}${tagMod(c._tag)?`（相方の性格 <em>${tagMod(c._tag)>0?'+':''}${tagMod(c._tag)}%</em>）`:''}`:''}${c.hint?`<br>攻略：${esc(c.hint)}`:''}</div></button>`}).join('');
+  bindChoices(cb);
+}
+function bindChoices(cb){let locked=false;document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;
+  document.querySelectorAll('.ch').forEach(x=>x.classList.add(x===b?'picked':'dim'));setTimeout(()=>cb(+b.dataset.i),350)})}
+function renderRoundChoices(T){
+  const rev=T===T22_REV,stage=rev?4:T.round;
+  const stage_name=rev?'敗者復活戦':ROUND_NAMES[stage];
+  const aud=['一般客中心','お笑いファン','目の肥えた常連','業界関係者','プロの審査員'][stage];
+  $('#gExtra').innerHTML=`<div class="note" style="margin-top:12px">▶ ${stage_name}：独立した勝敗判定。客層は「${aud}」。<b style="color:var(--gold2)">${GN(S.genre)}との相性 ${audMark(stage)}</b>／相方とのジャンル相性 ${S.pt?affMark(S.pt.aff[S.genre]):'－'}。通過確率は能力値・勝負ネタ・ジャンル・これまでの選択から算出され、作戦で変化します。</div>`;
+  $('#gChoices').innerHTML=T.choices.map((c,i)=>{const r=roundProb(stage,c.strat,rev);const g=Math.round(r*gzOf(c.strat));
+   const hint={safe:'安定（大成功が出にくい）',attack:'ハイリスク（大成功が出やすい）',mental:'精神力依存',pair:'コンビ仲依存'}[c.strat];
+   return`<button class="ch" data-i="${i}" style="animation-delay:${.3+i*.1}s"><span class="k" style="background:var(--red2)"></span><div class="lb">${esc(fmt(c.label))}</div><div class="rt"><b>${r}%</b><span>通過確率</span></div><div class="ds">${esc(fmt(c.desc))}</div><div class="ef">作戦：${hint}　／　爆笑突破 ${g}%</div></button>`}).join('');
+  bindChoices(i=>pickRound(T,i));
+}
+
+/* ========== 抽選演出 ========== */
+function roulette(name,rate,gz,roll,cb){
+  const g=rate*gz,bf=rate+(100-rate)*.7;
+  $('#rName').textContent=name;
+  const bar=$('#rBar');[...bar.querySelectorAll('.z')].forEach(z=>z.remove());
+  [['great',g],['ok',rate-g],['ng',bf-rate],['bad',100-bf]].forEach(([c,w])=>{const z=document.createElement('div');z.className='z '+c;z.style.width=w+'%';bar.insertBefore(z,$('#rNeedle'))});
+  $('#rLeg').innerHTML=`<span><b>大成功</b> 〜${Math.round(g)}</span><span><b>成功</b> 〜${rate}</span><span><b>失敗</b></span><span><b style="color:var(--red2)">大失敗</b> ${Math.round(bf)}〜</span>`;
+  const ov=$('#roll');ov.classList.remove('hidden');
+  const dur=matchMedia('(prefers-reduced-motion:reduce)').matches?10:1900;const t0=performance.now();let done=false;
+  const fin=()=>{if(done)return;done=true;$('#rNeedle').style.left=roll+'%';$('#rNum').textContent=String(roll).padStart(2,'0');setTimeout(()=>{ov.classList.add('hidden');cb()},450)};
+  ov.onclick=fin;
+  const step=now=>{if(done)return;const t=Math.min(1,(now-t0)/dur);const amp=60*(1-t)**2;const pos=clamp(roll+amp*Math.sin(t*28),0,99.5);
+    $('#rNeedle').style.left=pos+'%';$('#rNum').textContent=String(Math.floor(pos)).padStart(2,'0');
+    if(t<1)requestAnimationFrame(step);else fin()};
+  requestAnimationFrame(step);
+}
+function banner(cls,txt,sub,ms=1300){const b=document.createElement('div');b.className='banner '+cls;b.innerHTML=`<div class="bt min">${esc(txt)}</div>${sub?`<div class="bs">${esc(sub)}</div>`:''}`;document.body.appendChild(b);setTimeout(()=>b.remove(),ms)}
+function confetti(n,cols){for(let i=0;i<n;i++){const c=document.createElement('div');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDuration=(1.8+Math.random()*2.2)+'s';c.style.animationDelay=(Math.random()*.6)+'s';c.style.opacity=.9;document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
+function fx(tier){
+  if(tier==='great'){banner('great','大成功!!');confetti(70,['#f6e1a0','#d9b45b','#fff','#ff4458'])}
+  else if(tier==='ok'){banner('ok','成功');confetti(24,['#f6e1a0','#d9b45b'])}
+  else if(tier==='ng'){const d=document.createElement('div');d.className='dark';document.body.appendChild(d);setTimeout(()=>d.remove(),1200);banner('ng','失敗')}
+  else{const d=document.createElement('div');d.className='dark';document.body.appendChild(d);setTimeout(()=>d.remove(),1200);banner('bad','大失敗…');$('#app').classList.add('shake');setTimeout(()=>$('#app').classList.remove('shake'),500)}
+}
+
+/* ========== 選択処理 ========== */
+function pick(i){
+  if(S.turn===2){const el=$('#comboIn');const v=((el&&el.value)||S.comboDraft||'').replace(/[{}<>]/g,'').trim().slice(0,14);S.combo=v||NAME_IDEAS[rnd(0,NAME_IDEAS.length-1)]}
+  const T=curTurn();const c=prep(T.choices(),S.turn)[i];const rate=rateOf(c);const roll=rnd(0,99);const tier=tierOf(roll,rate,.2);
+  c.on&&c.on(S,tier);
+  const d=applyD(tierD(c,tier));
+  const text=(tier==='great'?['――完璧だった。']:[]).concat(tier==='great'||tier==='ok'?c.st:c.ft).concat(tier==='bad'?['……最悪の結果だった。']:[]);
+  S.pending={title:fmt(T.title)+'　―結果―',tier,roll,rate,text:text.map(fmt),d};
+  S.log.push({t:S.turn,label:fmt(c.label),tier,d:effTxt(d)});
+  if(S.turn===12&&tier==='bad'&&S.stats.naka<=20)S.flags.breakup=true;
+  S.phase='result';save();
+  roulette(fmt(c.label),rate,.2,roll,()=>{fx(tier);render()});
+}
+function pickRound(T,i){
+  const rev=T===T22_REV,stage=rev?4:T.round;const c=T.choices[i];
+  const rate=roundProb(stage,c.strat,rev);const gz=gzOf(c.strat);const roll=rnd(0,99);
+  const pass=roll<rate,great=roll<rate*gz;const tier=great?'great':pass?'ok':(roll>=rate+(100-rate)*.7?'bad':'ng');
+  let d={};
+  if(great)d=applyD({fame:c.strat==='attack'?12:8,seishin:5,keiken:6,neta:c.strat==='attack'?4:0});
+  else if(pass)d=applyD({keiken:5,seishin:2});
+  const name=rev?'敗者復活戦':ROUND_NAMES[stage];
+  const text=(great?T.great:pass?T.pass:T.fail).map(fmt);
+  S.pending={title:name+'　―結果―',tier,roll,rate,text,d,round:{stage,pass,rev},nextLabel:pass?'次へ進む':'その後……'};
+  S.log.push({t:S.turn,label:`${name}：${c.label}`,tier,d:pass?'通過':'敗退'});
+  if(!pass){if(rev){S.elim='sf'}else if(stage===4){S.flags.sfFailed=true}else{S.elim=['r1','r2','r3','qf'][stage]}}
+  if(rev&&pass)S.revival=true;
+  S.phase='result';save();
+  roulette(name+'：'+c.label,rate,gz,roll,()=>{
+    if(pass){banner('adv',rev?'敗者復活!!':name+' 突破',great?'爆笑をさらった!':'次のステージへ',1700);confetti(great?90:45,['#f6e1a0','#d9b45b','#fff','#ff4458'])}
+    else banner('out',name+' 敗退','',1600);
+    render()});
+}
+function pickEvent(i){
+  const e=EVENTS.find(x=>x.id===S.event.id);const c=prep(e.choices,e.id)[i];const rate=rateOf(c);const roll=rnd(0,99);const tier=tierOf(roll,rate,.2);
+  c.on&&c.on(S,tier);
+  const d=applyD(tierD(c,tier));
+  const text=tier==='bad'&&c.bt?c.bt:(tier==='great'||tier==='ok'?c.st:c.ft);
+  S.pending={title:e.title+'　―結果―',tier,roll,rate,text:text.map(fmt),d,ev:true};
+  S.log.push({t:S.turn,label:`【イベント】${e.title}：${c.label}`,tier,d:effTxt(d)});
+  S.phase='evresult';S.event=null;save();
+  roulette(c.label,rate,.2,roll,()=>{fx(tier);render()});
+}
+function afterResult(){
+  const p=S.pending;
+  if(S.stats.naka<=0)S.flags.breakup=true;
+  if(S.flags.breakup||S.flags.retired)return toEnding();
+  if(p.round){
+    if(!p.round.pass){if(p.round.rev||p.round.stage<4)return toEnding()}
+  }
+  if(S.phase==='result'&&!p.round&&!S.eventChecked&&S.turn>=3&&S.turn<=16&&Math.random()<.4){
+    S.eventChecked=true;
+    const pool=EVENTS.filter(e=>!(e.once&&S.seen.includes(e.id))&&e.cond(S));const pe=S.pt?PERS[S.pt.pers]:{};
+    const W=e=>(e.w||1)*((pe.ev&&pe.ev[e.id])||1)*(e.id==='forget'&&S.pt&&S.pt.talents.includes('memory')?.3:1)*(e.id==='quit'&&S.pt&&S.pt.talents.includes('charm')?.5:1);
+    if(pool.length){let tot=pool.reduce((a,e)=>a+W(e),0),r=Math.random()*tot,e=pool[0];for(const x of pool){r-=W(x);if(r<=0){e=x;break}}
+      S.seen.push(e.id);S.event={id:e.id};
+      if(!e.choices){S.event.d=applyD(e.eff);S.log.push({t:S.turn,label:`【イベント】${e.title}`,tier:'ev',d:effTxt(S.event.d)});
+        if(S.stats.naka<=0){S.flags.breakup=true}}
+      S.phase='event';S.pending=null;
+      banner(e.eff&&Object.values(e.eff).reduce((a,b)=>a+b,0)<0?'ng':'ok','EVENT',e.title,1200);
+      return render()}
+  }
+  advance();
+}
+function advance(){
+  if(S.stats.naka<=0)S.flags.breakup=true;
+  if(S.flags.breakup||S.flags.retired)return toEnding();
+  S.turn++;S.phase='turn';S.pending=null;S.event=null;S.eventChecked=false;
+  if(S.turn===17)banner('adv','M-1予選 開幕','ENTRY 2026',1700);
+  if(S.turn===24){confetti(40,['#d9b45b','#ff4458'])}
+  render();
+}
+
+/* ========== 決勝 ========== */
+function blankChance(){return clamp(.05+(50-S.stats.seishin)/200,.03,.3)}
+function finalPerf(alloc){const pw=power(5,null);let fr=(pw-75)/28,fn=fr;const A={first:[.12,-.12],second:[-.07,.14],balance:[0,0]}[alloc];fr+=A[0];fn+=A[1];if(S.revival)fr-=.03;if(S.flags.bond)fn+=.03;return{fr,fn}}
+function jFit(j,t){const like=j.like[t.genre]||0;const fb=t.me?clamp((S.stats[j.focus]-70)/8,-3,3):(t.prof[j.focus]||0)*2;return like+fb}
+function simFinal(alloc,forceBlank){
+  const {fr,fn}=finalPerf(alloc);const blank=forceBlank!==undefined?forceBlank:Math.random()<blankChance();
+  const teams=[{name:S.combo,me:true,genre:S.genre,perf:fr+gauss()*.12-(blank?.25:0),b2:fn}].concat(S.rivals.map(r=>({name:r.name,genre:r.genre,prof:r.prof,perf:r.base+gauss()*.1,b2:r.base})));
+  teams.forEach(t=>{t.fit=JUDGES.map(j=>jFit(j,t));t.scores=JUDGES.map((j,i)=>clamp(Math.round(85+j.strict+t.perf*10+t.fit[i]+(Math.random()*2-1)*j.sd),78,99));t.total=t.scores.reduce((a,b)=>a+b,0)});
+  const ranked=teams.slice().sort((a,b)=>b.total-a.total||b.perf-a.perf);
+  const top3=ranked.slice(0,3);
+  top3.forEach(t=>t.p2=t.b2+gauss()*.13);
+  const votes=JUDGES.map((j,i)=>{let best=null,bv=-9;top3.forEach(t=>{const v=t.p2+t.fit[i]/25+gauss()*.07;if(v>bv){bv=v;best=t}});return best.name});
+  const vc=top3.map(t=>({name:t.name,me:!!t.me,v:votes.filter(x=>x===t.name).length,total:t.total})).sort((a,b)=>b.v-a.v||b.total-a.total);
+  const me=teams[0];const rank=ranked.indexOf(me)+1;const inTop=rank<=3;
+  return{blank,me:{scores:me.scores,total:me.total,perf:me.perf,fit:me.fit},ranked:ranked.map(t=>({name:t.name,me:!!t.me,total:t.total,genre:t.genre})),rank,top3:inTop,
+    finalists:top3.map(t=>t.name),votes,vc,win:inTop&&vc[0].me,finalRank:inTop?vc.findIndex(x=>x.me)+1:0}
+}
+function judgePanel(){return`<style>.jp{display:grid;gap:6px;margin-top:12px}.jp div{background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5}.jp b{color:var(--gold2)}.jp .f{float:right;font-size:18px;font-weight:900}</style><div class="jp">${JUDGES.map(j=>{const f=jFit(j,{me:true,genre:S.genre});const m=f>=2.5?'◎':f>=1?'○':f>-1?'－':f>-2.5?'△':'×';
+  const likes=Object.entries(j.like).map(([g,v])=>`${GENRES[g].n}${v>0?'好き':'苦手'}`).join('・');
+  return`<div><span class="f" style="color:${f>=1?'var(--gold2)':f<=-1?'var(--red2)':'var(--mute)'}">${m}</span><b>${esc(j.n)}</b><br>${esc(j.c)}｜${likes}｜重視：${STATS.find(x=>x[0]===j.focus)[1]}${j.strict<0?'｜辛口':j.strict>0?'｜甘め':''}${j.sd>2?'｜振れ幅大':''}</div>`}).join('')}</div>`}
+function estimate(alloc){let a=0,b=0;const N=1200;for(let i=0;i<N;i++){const r=simFinal(alloc);if(r.top3)a++;if(r.win)b++}return{t3:Math.round(a/N*100),w:Math.round(b/N*1000)/10}}
+function renderFinalChoices(){
+  const opts=[
+   {k:'first',label:'最強ネタを1本目にぶつける',desc:'ファーストラウンド突破を最優先。最終決戦は二番手のネタで戦う。'},
+   {k:'second',label:'最強ネタを最終決戦まで温存',desc:'1本目は二番手のネタで勝負。勝ち上がれば最強ネタで頂点を狙う。'},
+   {k:'balance',label:'二本とも同じ熱量で仕上げる',desc:'どちらも平均点。安定感はあるが、爆発力に欠ける。'}];
+  $('#gExtra').innerHTML=`<div class="note" style="margin-top:12px">▶ 決勝は10組。7人の審査員の合計点で上位3組が最終決戦へ。最終決戦は審査員7人の投票で優勝が決まる。確率は現在の能力値から1200回シミュレーションした推定値。ネタが飛ぶ危険：約${Math.round(blankChance()*100)}%（精神力で変化）<br>▼ 審査員の評価傾向と、{C}（${GN(S.genre)}）との相性</div>`.replace('{C}',esc(S.combo))+judgePanel();
+  $('#gChoices').innerHTML=opts.map((o,i)=>{const e=estimate(o.k);return`<button class="ch" data-i="${i}" style="animation-delay:${.3+i*.1}s"><span class="k" style="background:linear-gradient(var(--gold),var(--red2))"></span><div class="lb">${esc(o.label)}</div><div class="rt"><b>${e.w}%</b><span>優勝確率</span></div><div class="ds">${esc(o.desc)}</div><div class="ef"><em>最終決戦進出 約${e.t3}%</em></div></button>`}).join('');
+  bindChoices(i=>{const k=opts[i].k;const r=simFinal(k);S.final={...r,alloc:k,step:0};
+    S.log.push({t:24,label:'決勝作戦：'+opts[i].label,tier:'ev',d:''});S.phase='finalshow';save();banner('adv','決勝','THE FINAL',1500);setTimeout(render,600)});
+}
+function perfLine(p){return p>.75?'笑いが、スタジオの天井を突き破るようだった。審査員席の一人が、机を叩いて笑っている。':p>.5?'ボケのたびに大きな笑いが起き、後半はさらに加速した。確かな手応えがあった。':p>.3?'笑いは起きた。だが、爆発とまではいかない。中盤、一瞬だけ客席の集中が途切れた。':'噛み合わない。ウケるはずのボケで、笑いが半分しか返ってこない。焦りが、焦りを呼ぶ。'}
+function renderFinalShow(){
+  const f=S.final;const st=f.step;$('#gExtra').innerHTML='';
+  const next=(lbl,fnc)=>{$('#gChoices').innerHTML=`<button class="btn nextb" id="nx">${lbl}</button>`;$('#nx').onclick=fnc};
+  if(st===0){
+    $('#gTitle').textContent='ファーストラウンド';
+    $('#gStory').innerHTML=paras([
+     '出順の抽選。{C}の名前が呼ばれた。',
+     'せり上がりが動き出す。光の中へ、ゆっくりと押し上げられていく。',
+     '{P}「行こか」','出囃子が鳴る。',
+     ...(f.blank?['――舞台の中央に立った瞬間、頭の中が真っ白になった。','二つ目のボケが、出てこない。','一秒。二秒。','{P}が、アドリブで繋いでくれた。なんとか、ネタの流れに戻れた。']:[]),
+     perfLine(f.me.perf),'「もうええわ。どうも、ありがとうございました!」']);
+    if(f.blank)$('#app').classList.add('shake'),setTimeout(()=>$('#app').classList.remove('shake'),500);
+    next('審査員の採点へ',()=>{f.step=1;render()});
+  }else if(st===1){
+    $('#gTitle').textContent='審査員採点';
+    $('#gStory').innerHTML=paras(['MC「それでは、審査員の皆さん、得点をお願いします!」'])+
+     `<div class="judges">${JUDGES.map((j,i)=>{const ft=(f.me.fit||[])[i]||0;const cm=ft>=2.5?'「好みど真ん中や」':ft>=1?'「ええとこ突いてきた」':ft>-1?'':ft>-2.5?'「好みとは違うけど…」':'「正直、苦手なタイプ」';return`<div class="jd"><span>${esc(j.n)}<br><small style="color:var(--mute)">${cm}</small></span><span class="sc" id="js${i}">${f.me.scores[i]}</span></div>`}).join('')}</div><div class="total">合計<b id="jt">0</b></div>`;
+    $('#gChoices').innerHTML='';
+    JUDGES.forEach((_,i)=>setTimeout(()=>{$('#js'+i)?.classList.add('show');const sum=f.me.scores.slice(0,i+1).reduce((a,b)=>a+b,0);const el=$('#jt');if(el)el.textContent=sum;
+      if(i===6){confetti(f.me.total>=640?50:10,['#f6e1a0','#d9b45b']);next('順位発表へ',()=>{f.step=2;render()})}},500+i*520));
+  }else if(st===2){
+    $('#gTitle').textContent='ファーストラウンド 最終順位';
+    $('#gStory').innerHTML=paras([f.top3?'暫定ボックスの席から、残りのコンビのネタを見届ける。――最後の組の点数が出た瞬間、{P}が叫んだ。':'最後の組の点数が表示された。{C}の名前は、上位三組の中になかった。'])+
+     `<div class="rank">${f.ranked.map((t,i)=>`<div class="rk${t.me?' me':''}${i<3?' top':''}" style="animation-delay:${i*.15}s"><span class="n">${i+1}</span><span>${esc(t.name)}${i<3?' ★':''} <small style="color:var(--mute)">${GN(t.genre)}</small></span><b>${t.total}</b></div>`).join('')}</div>`;
+    if(f.top3){setTimeout(()=>{banner('adv','最終決戦進出!!','TOP 3',1800);confetti(80,['#f6e1a0','#d9b45b','#fff','#ff4458'])},1700);next('最終決戦へ',()=>{f.step=3;render()})}
+    else next('エンディングへ',()=>toEnding());
+  }else if(st===3){
+    const alloc={first:'二番手のネタ。それでも、二人の全部を込めた。',second:'温存してきた、最強のネタ。',balance:'一本目と同じ熱量で仕上げた、もう一本。'}[f.alloc];
+    $('#gTitle').textContent='最終決戦';
+    $('#gStory').innerHTML=paras(['最終決戦。残ったのは三組。',f.finalists.map(n=>`「${n}」`).join('、')+'。','{C}の二本目は――'+alloc,'舞台袖で、{P}が拳をこちらに向けた。','{P}「楽しもうや。最後やねんから」','自分「最後ちゃうわ。ここからや」','4分間。この一年の、すべてを置いてきた。']);
+    next('審査員投票へ',()=>{f.step=4;render()});
+  }else if(st===4){
+    $('#gTitle').textContent='最終決戦 審査員投票';
+    $('#gStory').innerHTML=paras(['MC「審査員の皆さんには、最も面白かったコンビに一票を投じていただきます」','スタジオが、静まり返る。'])+
+     `<div class="judges">${JUDGES.map((j,i)=>`<div class="jd"><span>${esc(j.n)}</span><span class="sc vote" id="js${i}" style="${f.votes[i]===S.combo?'color:var(--red2)':''}">${esc(f.votes[i])}</span></div>`).join('')}</div>`;
+    $('#gChoices').innerHTML='';
+    JUDGES.forEach((_,i)=>setTimeout(()=>{$('#js'+i)?.classList.add('show');if(i===6){
+      setTimeout(()=>{if(f.win){banner('great','優勝!!!','M-1 GRAND PRIX 2026',2600);confetti(160,['#f6e1a0','#d9b45b','#fff','#ff4458','#ffd27a'])}else banner('ng','決着','',1300);
+      next('結果を見る',()=>toEnding())},700)}},700+i*800));
+  }
+}
+
+/* ========== エンディング ========== */
+const ENDINGS={
+ yusho:{rank:'S',name:'M-1グランプリ2026 優勝',text:()=>[
+  'MC「M-1グランプリ2026、優勝は――{C}!!」','紙吹雪が、スタジオの照明に溶けていく。',
+  '{P}が何か叫んでいる。聞こえない。自分も何か叫んでいる。',
+  S.revival?'敗者復活からの頂点。誰も予想しなかった物語の、最高の結末だった。':'一年前、名前も知られていなかった二人が、今、ここに立っている。',
+  '暖房の効かない稽古場で震えていたあの冬の日から、ちょうど一年。','{P}「……なあ。来年も、漫才しような」','自分「当たり前やろ」','{C}。漫才日本一。']},
+ junyusho:{rank:'A',name:'準優勝',text:()=>['あと一票。たった、数票の差だった。','優勝コンビに降り注ぐ紙吹雪を、すぐ隣で見ていた。悔しさで、膝が震えた。','でも翌朝、スマホの通知が鳴り止まなかった。「{C}が一番おもろかった」。','{P}「来年、取りに行こな」','準優勝。誰もが認める、本物の漫才師になった。']},
+ third:{rank:'A',name:'最終決戦進出・3位',text:()=>['最終決戦の舞台に立てた。それだけで、一年前の自分には想像もできなかった景色だ。','票は、入らなかった。','それでも、帰りのタクシーで{P}が言った。','{P}「あの三組に残れたんやで。俺ら」','窓の外の東京の夜景が、やけに滲んで見えた。']},
+ revival:{rank:'B',name:'敗者復活から決勝進出',text:()=>['敗者復活から決勝の舞台へ。その物語だけで、十分すぎるほどのドラマだった。','順位は上がらなかった。でも、寒空の下で二人を選んでくれた人たちの声は、ずっと耳に残っている。','{P}「次は、最初から決勝や」']},
+ saikai:{rank:'B',name:'決勝進出・最下位',text:()=>['点数が表示された瞬間、スタジオが少しだけ静かになった。最下位。','楽屋に戻ると、{P}は黙って天井を見ていた。','それでも――テレビの前の何百万人が、{C}という名前を知った。','最下位からの物語は、ここから始まる。']},
+ finalist:{rank:'B',name:'決勝進出（ファイナリスト）',text:()=>['決勝の舞台で、確かに笑いは起きた。ただ、上には上がいた。','最終決戦には届かなかった。','でも、ファイナリストという肩書きは、一生消えない。','{P}「来年は、あの三組の中や」']},
+ semifinal:{rank:'C',name:'準決勝敗退',text:()=>['準決勝敗退。あと少しで届いたはずの場所が、今はひどく遠く見える。','決勝の生放送を、二人で小さな部屋のテレビで見た。','{P}「……来年や。来年は、絶対」','その声は、震えていなかった。']},
+ yosen:{rank:'D',name:'予選敗退',text:()=>[`${{r1:'1回戦',r2:'2回戦'}[S.elim]||'予選'}敗退。M-1グランプリ2026は、あまりにもあっけなく終わった。`,'掲示板の前で、二人とも何も言えなかった。','帰り道、{P}がコンビニで肉まんを二つ買ってきた。','{P}「……熱っ」','涙が出たのは、きっと肉まんが熱かったせいだ。']},
+ nextyear:{rank:'C',name:'無名のまま、翌年へ',text:()=>[`${{r3:'3回戦',qf:'準々決勝'}[S.elim]}敗退。{C}の名前を知る人は、まだほとんどいない。`,'それでも、一年前よりずっと、漫才が上手くなった。','年が明けたら、またエントリー用紙を書こう。','{P}「M-1グランプリ2027。……響き、悪くないな」']},
+ tvbreak:{rank:'B',name:'優勝は逃したが、テレビでブレイク',text:()=>['M-1は逃した。けれど、バズったネタとテレビ出演がきっかけで、仕事が雪だるま式に増えていった。','年末の特番、正月の営業、深夜番組のレギュラー。','{P}「なんか……思ってた売れ方と違うな」','自分「贅沢言うな。でも、M-1は来年も出るで」','劇場の出待ちには、今日も行列ができている。']},
+ kaisan:{rank:'E',name:'コンビ解散',text:()=>['最後のネタ合わせは、ひどく静かだった。','{P}「……もう、無理やな」','言い返す言葉は、見つからなかった。','{C}、解散。','あの日の稽古場の匂いを、たぶん、一生忘れない。']},
+ intai:{rank:'E',name:'相方の引退',text:()=>['{P}は、芸人を辞めた。','最後に会った日、{P}は「お前は続けろよ」と笑った。','一人に戻った稽古場は、去年より少しだけ広く感じた。','いつかまた、誰かと漫才をする日が来るのだろうか。','ネタ帳の最後のページには、{P}の字で、まだ使っていないボケが一つ書かれていた。']}
+};
+function decideEnding(){
+  if(S.flags.breakup)return'kaisan';if(S.flags.retired)return'intai';
+  const f=S.final;
+  if(f){if(f.win)return'yusho';if(f.top3)return f.finalRank===2?'junyusho':'third';if(S.revival)return'revival';if(f.rank===10)return'saikai';return'finalist'}
+  if(S.fame>=60)return'tvbreak';
+  if(S.elim==='sf')return S.stats.naka<20?'kaisan':'semifinal';
+  if(S.elim==='qf'||S.elim==='r3')return S.stats.naka<22?'kaisan':'nextyear';
+  return S.stats.naka<20?'kaisan':'yosen';
+}
+function toEnding(){S.ending=decideEnding();S.phase='ending';S.log.push({t:99,label:'エンディング：'+ENDINGS[S.ending].name,tier:'ev',d:''});save();
+  const e=ENDINGS[S.ending];if(S.ending==='yusho'){confetti(180,['#f6e1a0','#d9b45b','#fff','#ff4458'])}else if(e.rank==='E'){const d=document.createElement('div');d.className='dark';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+  render()}
+function renderEnding(){
+  show('#game');renderHeader();renderLog();
+  const e=ENDINGS[S.ending];
+  $('#gChap').textContent='ENDING';
+  $('#gTitle').innerHTML='';
+  const f=S.final;
+  $('#gStory').innerHTML=`<div class="end-hero"><div class="end-rank min">${e.rank}</div><div class="end-sub" style="margin-top:12px">ENDING</div><div class="end-name min">${esc(e.name)}</div></div>`+paras(e.text());
+  $('#gExtra').innerHTML=`<div class="sumg">${STATS.map(([k,n])=>`<div>${n}<b>${S.stats[k]}</b></div>`).join('')}<div>知名度<b>${S.fame}</b></div></div>`+
+   `<div class="note">コンビ：${esc(S.combo||'未結成')}（相方：${S.pt?esc(S.pt.full)+'／'+PERS[S.pt.pers].n:'-'}・${GN(S.genre)}）${f?`／決勝ファーストラウンド ${f.rank}位・${f.me.total}点`:''}</div>`;
+  $('#gChoices').innerHTML=`<button class="btn nextb" id="again">もう一度、挑戦する</button>`;
+  $('#again').onclick=()=>{S=newState();prevStats=null;render()};
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ========== メニュー・起動 ========== */
+function ask(title,msg,yes){$('#cTitle').textContent=title;$('#cMsg').textContent=msg;$('#confirm').classList.remove('hidden');$('#cYes').onclick=()=>{$('#confirm').classList.add('hidden');yes()};$('#cNo').onclick=()=>$('#confirm').classList.add('hidden')}
+function toast(t){banner('ok',t,'',1000)}
+$('#menuBtn').onclick=()=>{const sl=loadKey(SLOT);$('#mInfo').textContent='進行は自動でセーブされています。'+(sl?`スロット：TURN ${Math.min(sl.turn,24)}（${sl.combo||'未定'}）`:'スロット：空き');$('#menu').classList.remove('hidden')};
+$('#mClose').onclick=()=>$('#menu').classList.add('hidden');
+$('#mSave').onclick=()=>{if(S.phase==='finalshow'){toast('決勝中はセーブ不可');return}try{localStorage.setItem(SLOT,JSON.stringify(S));$('#menu').classList.add('hidden');toast('セーブしました')}catch(e){toast('保存できません')}};
+const doLoad=()=>{const sl=loadKey(SLOT);if(!sl||sl.v!==2){toast('データがありません');return}S=sl;prevStats=null;$('#menu').classList.add('hidden');render();toast('ロードしました')};
+$('#mLoad').onclick=()=>ask('ロード','スロットのデータを読み込みます。現在の進行は失われます。',doLoad);
+$('#mReset').onclick=()=>ask('最初からやり直す','現在の進行を破棄して、1月からやり直します。',()=>{$('#menu').classList.add('hidden');S=newState();prevStats=null;render()});
+$('#stats').onclick=()=>$('#statsX').classList.toggle('hidden');
+$('#logBtn').onclick=()=>{const h=$('#logList').classList.toggle('hidden');$('#logBtn').textContent=(h?'▼':'▲')+' これまでの記録（ログ）'};
+$('#bNew').onclick=()=>{const go=()=>{S=newState();prevStats=null;render()};loadKey(AUTO)?ask('はじめから','自動セーブを破棄して、新しく始めますか?',go):go()};
+$('#bCont').onclick=()=>{S=loadKey(AUTO);prevStats=null;render()};
+$('#bSlot').onclick=doLoad;
+
+function start(data){
+  const a=loadKey(AUTO);
+  if(data&&data.S&&data.S.v===2&&!a){S=data.S;return render()}
+  if(a&&a.v===2&&a.phase!=='ending')$('#bCont').classList.remove('hidden');
+  if((loadKey(SLOT)||{}).v===2)$('#bSlot').classList.remove('hidden');
+  show('#title');
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
